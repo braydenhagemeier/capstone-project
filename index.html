@@ -3,8 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <title>Index</title>
+  <link rel="stylesheet" type="text/css" href="styles/login.css">
+  <link rel="stylesheet" type="text/css" href="styles/css_reset.css">
 </head>
 <body>
-Homepage with an introduction to the game, login/register buttons.
+<!-- Homepage with an introduction to the game, login/register buttons. -->
+  <nav class="navbar">
+
+  </nav>
+
+  <div class="login-outer-border">
+    <div class="login-header">
+      <Strong>Sign In</Strong>
+    </div>
+
+    <form action="/login" method="POST"> 
+
+    <div class="login-text-box-E">Email</div>
+    <input type="email" name="email" class="login-input" placeholder="Enter your email" required>
+
+    <div class="login-text-box-P">Password</div>
+    <input type="password" name="password" class="login-input" placeholder="Enter your password" required>
+
+    <button type="submit" class="login-button">Sign In</button>
+
+  </div>
 </body>
 </html>

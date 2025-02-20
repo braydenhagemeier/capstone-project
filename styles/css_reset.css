@@ -1,0 +1,19 @@
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* background: url('../images/stockbackground.jpg') no-repeat center center fixed; */
+    background-color: white;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+}
+
+/* Not sure what this does - got it from my other project where I reset any bs on the page */
+/* *:focus {
+    outline: none;
+} */
