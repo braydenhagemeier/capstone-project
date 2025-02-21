@@ -1,0 +1,75 @@
+.navbar {
+    border: 2px solid black;
+    height: 40px;
+}
+
+.register-outer-border {
+    border: 2px solid black;
+    height: 450px;
+    width: 30%;
+    margin: 0 auto;
+    margin-top: 90px;
+}
+
+.register-header {
+    border: 2px solid red;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: xx-large;
+}
+
+.register-text-box-E, .register-text-box-P {
+    border: 2px solid green;
+    height: 40px;
+    /* margin-top: 10px; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: large;
+}
+
+.register-text-box-E {
+    margin-top: 50px;
+}
+
+.register-text-box-P {
+    margin-top: 50px;
+}
+
+.register-input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.register-button {
+    width: 20%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    margin-top: 30px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background-color: darkblue;
+}
+
+.register-bottom-link {
+    border: 2px solid orange;
+    height: 40px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

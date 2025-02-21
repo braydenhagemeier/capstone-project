@@ -3,8 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <title>Register</title>
+    <link rel="stylesheet" type="text/css" href="styles/css_reset.css">
+    <link rel="stylesheet" type="text/css" href="styles/register.css">
 </head>
 <body>
-User sign-up form
+<!-- User sign-up form -->
+    <nav class="navbar"></nav>
+
+    <div class="register-outer-border">
+        <div class="register-header">
+          <Strong>Sign In</Strong>
+        </div>
+    
+        <form action="/register" method="POST"> 
+    
+        <div class="register-text-box-E">Email</div>
+        <input type="email" name="email" class="register-input" placeholder="Enter your email" required>
+    
+        <div class="register-text-box-P">Password</div>
+        <input type="password" name="password" class="register-input" placeholder="Enter your password" required>
+    
+        <button type="submit" class="register-button">Sign In</button>
+    
+        <div class="register-bottom-link"> Already have an account?&nbsp;<a href="index.html">Sign In</a> </div>
+      </div>
 </body>
 </html>
