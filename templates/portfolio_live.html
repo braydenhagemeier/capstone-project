@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Stock Price Viewer</h2>
-    <form method="get">
+    <form method="get" action="{{ url_for('stock_viewer') }}">
         <label for="ticker">Enter Stock Ticker:</label>
         <input type="text" id="ticker" name="ticker" required>
         <button type="submit">Get Chart</button>
