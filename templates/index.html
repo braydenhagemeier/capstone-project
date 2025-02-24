@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <title>Index</title>
-  <link rel="stylesheet" type="text/css" href="styles/login.css">
-  <link rel="stylesheet" type="text/css" href="styles/css_reset.css">
+  <link rel="stylesheet" type="text/css" href="../static/login.css">
+  <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
 </head>
 <body>
 <!-- Homepage with an introduction to the game, login/register buttons. -->
-  <nav class="navbar"><a href="pages/trade_live.html">Search a stock</a></nav>
+  <nav class="navbar"><a href="{{ url_for('portfolio_live') }}">Search a stock</a></nav>
 
   <div class="login-outer-border">
     <div class="login-header">
@@ -25,7 +25,11 @@
 
     <button type="submit" class="login-button">Log In</button>
 
-    <div class="login-bottom-link"> Dont have an account?&nbsp;<a href="pages/register.html">Sign Up</a> </div>
+    <div class="login-bottom-link"> 
+      <!-- Dont have an account?&nbsp;<a href="templates/register.html">Sign Up</a>  -->
+      Don't have an account?&nbsp;
+      <a href="{{ url_for('register') }}">Sign Up</a>
+    </div>
   </div>
 
 </body>
