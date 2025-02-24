@@ -2,9 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Portfolio Live</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Viewer</title>
 </head>
 <body>
-Displays user’s live holdings, gains/losses, transaction history.
+    <h2>Stock Price Viewer</h2>
+    <form method="get">
+        <label for="ticker">Enter Stock Ticker:</label>
+        <input type="text" id="ticker" name="ticker" required>
+        <button type="submit">Get Chart</button>
+    </form>
+
+    {% if ticker %}
+        <img src="{{ url_for('stock_chart', ticker=ticker) }}" alt="Stock Chart">
+    {% endif %}
 </body>
 </html>
