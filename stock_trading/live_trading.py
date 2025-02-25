@@ -3,21 +3,20 @@ from flask import Flask, request, render_template, send_file
 #import finnhub pip install finnhub-python
 import os
 from dotenv import load_dotenv #pip install python-dotenv
+import matplotlib
+matplotlib.use('Agg') #So tkinter doesnt try opening up the plot in a tkinter window
 import matplotlib.pyplot as plt
 import io
 import requests
 
-# app = Flask(__name__, template_folder="../templates")
 load_dotenv()
 #finnhub_client = finnhub.Client(api_key=os.getenv("FINNHUB_KEY"))
 API_KEY = os.getenv("POLYGON_KEY")
 
-# @app.route("/stock_viewer", methods=["GET"])
 def stock_viewer():
     ticker = request.args.get("ticker", "").upper()
     return render_template("portfolio_live.html", ticker=ticker)
 
-# @app.route("/stock_chart")
 def stock_chart():
     ticker = request.args.get("ticker", "").upper()
     if not ticker:
@@ -60,6 +59,3 @@ def stock_chart():
 
     except Exception as e:
         return f"Error fetching stock data: {str(e)}"
-
-# if __name__ == "__main__":
-#     app.run(debug=True)
