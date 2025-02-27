@@ -21,5 +21,9 @@ def register():
 def portfolio_live():
     return render_template('portfolio_live.html')
 
+@app.route('/mode_select')
+def mode_select():
+    return render_template('mode_select.html')
+
 if __name__ == "__main__":
     app.run(debug=False)
