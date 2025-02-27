@@ -4,7 +4,7 @@
 }
 
 
-.container {
+.container-for-btns {
     display: flex;
     justify-content: space-between; 
     align-items: center; 
@@ -15,18 +15,21 @@
 }
 
 .box {
-    width: 30%;
+    width: 37%;
     height: 100%; 
     border: 2px solid black; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    background-color: lightgrey;
 }
 
 .btn {
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    padding: 30px 20px;
+    font-size: 20px;
+    background-color: cyan;
+    border: 2px solid cyan;
+    color: black;
     cursor: pointer;
     transition: background-color 0.3s;
     margin: 0 auto;
@@ -36,5 +39,5 @@
 }
 
 .btn:hover {
-    background-color: #45a049;
+    background-color: lightblue;
 }
