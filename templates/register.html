@@ -28,6 +28,12 @@
     
         <button type="submit" class="register-button">Sign Up</button>
       </form>
+
+      {% if error_message %}
+          <div class="error-message" style="color: red;">
+              {{ error_message }}
+          </div>
+      {% endif %}
     
         <div class="register-bottom-link"> 
           Already have an account?&nbsp;

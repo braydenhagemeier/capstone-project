@@ -3,7 +3,7 @@ from pymongo.server_api import ServerApi
 from dotenv import load_dotenv 
 import os
 import requests
-from flask import request, render_template
+from flask import request, render_template, flash, redirect, url_for
 
 load_dotenv()
 
@@ -16,6 +16,10 @@ def user_sign_up():
     email = request.args.get("email", "")
     password = request.args.get("password", "")
     re_password = request.args.get("re-password", "")
+    
+    if password != re_password:
+        error_message = "Passwords do not match, please try again."
+        return render_template('register.html', error_message=error_message)
 
     print(f"Email: {email}")
     print(f"Password: {password}")
