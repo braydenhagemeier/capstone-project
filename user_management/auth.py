@@ -2,8 +2,7 @@ from pymongo.mongo_client import MongoClient #pip install pymongo
 from pymongo.server_api import ServerApi
 from dotenv import load_dotenv 
 import os
-import requests
-from flask import request, render_template, flash, redirect, url_for
+from flask import request, render_template
 
 load_dotenv()
 
@@ -38,4 +37,4 @@ def user_sign_up():
     # collection.insert_one(document)
     # print("Document inserted")
     
-    return render_template("register.html")
+    return render_template("mode_select.html")
