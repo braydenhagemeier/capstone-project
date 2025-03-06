@@ -6,29 +6,27 @@
     <title>Stock Price Viewer</title>
 </head>
 <body>
-    <h2>Stock Price Viewer</h2>
-    <form method="get" action="{{ url_for('stock_viewer') }}">
-        <label for="ticker">Enter Stock Ticker:</label>
-        <input type="text" id="ticker" name="ticker" required>
-        <button type="submit">Get Chart</button>
-    </form>
 
-    {% if ticker %}
-        <div id="chart-container">
-            <img id="stock-chart" src="{{ url_for('stock_chart', ticker=ticker) }}" alt="Stock Chart">
-        </div>
-        <div id="error-message" style="color: red; display: none;"></div>
+    <div class="container mt-5">
+        <h1 class="text-center">Stock Information</h1>
+        <form action="/portfolio_live" method="get" class="text-center mb-4">
+            <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
+            <button type="submit" class="btn btn-primary">Get Stock Info</button>
+        </form>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                let img = document.getElementById("stock-chart");
-                img.onerror = function() {
-                    document.getElementById("chart-container").style.display = "none";
-                    document.getElementById("error-message").style.display = "block";
-                    document.getElementById("error-message").innerText = "Please enter a valid stock symbol.";
-                };
-            });
-        </script>
-    {% endif %}
+        {% if ticker %}
+
+        {% if stock_price %}
+        <p>Current Price: ${{ stock_price }}</p>
+        <img src="{{ url_for('stock_chart') }}?ticker={{ ticker }}" alt="Stock Chart" class="img-fluid">
+        {% else %}
+        <p>Could not fetch stock price. Please enter a valid ticker symbol.</p>
+        {% endif %}
+        {% endif %}
+
+    </div>
+
 </body>
 </html>
+
+

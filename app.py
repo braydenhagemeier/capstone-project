@@ -1,5 +1,5 @@
-from flask import Flask, render_template
-from stock_trading.live_trading import stock_viewer, stock_chart
+from flask import Flask, render_template, request
+from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from user_management.auth import user_sign_up
 
 
@@ -22,7 +22,11 @@ def register():
 
 @app.route('/portfolio_live')
 def portfolio_live():
-    return render_template('portfolio_live.html')
+    ticker = request.args.get('ticker')
+    price = None
+    if ticker:
+        price = get_stock_price(ticker)
+    return render_template('portfolio_live.html', ticker=ticker, stock_price=price)
 
 @app.route('/mode_select')
 def mode_select():

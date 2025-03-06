@@ -1,19 +1,17 @@
 import datetime
 from flask import Flask, request, render_template, send_file
-#import finnhub pip install finnhub-python
+import finnhub # pip install finnhub-python
 import os
 from dotenv import load_dotenv #pip install python-dotenv
 import matplotlib
 matplotlib.use('Agg') #So tkinter doesnt try opening up the plot in a tkinter window
 import matplotlib.pyplot as plt
-import matplotlib.dates as mdates
 import io
 import requests
 
-
 load_dotenv()
-#finnhub_client = finnhub.Client(api_key=os.getenv("FINNHUB_KEY"))
-API_KEY = os.getenv("POLYGON_KEY")
+polygon_key = os.getenv("POLYGON_KEY")
+finnhub_key = os.getenv("FINNHUB_KEY")
 
 def stock_viewer():
     ticker = request.args.get("ticker", "").upper()
@@ -30,7 +28,7 @@ def stock_chart():
         formatted_start_date = last_month.strftime("%Y-%m-%d")
         formatted_end_date = today.strftime("%Y-%m-%d")
 
-        BASE_URL = f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/{formatted_start_date}/{formatted_end_date}?adjusted=true&apiKey={API_KEY}"
+        BASE_URL = f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/{formatted_start_date}/{formatted_end_date}?adjusted=true&apiKey={polygon_key}"
         response = requests.get(BASE_URL)
         data = response.json()
         if "results" not in data:
@@ -62,3 +60,15 @@ def stock_chart():
 
     except Exception as e:
         return f"Error fetching stock data: {str(e)}"
+
+
+def get_stock_price(ticker):
+    ticker = ticker.upper()
+    url = f'https://finnhub.io/api/v1/quote?symbol={ticker}&token={finnhub_key}'
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = response.json()
+        current_price = data['c']
+        return current_price
+    else:
+        return None
