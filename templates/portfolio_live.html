@@ -14,7 +14,21 @@
     </form>
 
     {% if ticker %}
-        <img src="{{ url_for('stock_chart', ticker=ticker) }}" alt="Stock Chart">
+        <div id="chart-container">
+            <img id="stock-chart" src="{{ url_for('stock_chart', ticker=ticker) }}" alt="Stock Chart">
+        </div>
+        <div id="error-message" style="color: red; display: none;"></div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                let img = document.getElementById("stock-chart");
+                img.onerror = function() {
+                    document.getElementById("chart-container").style.display = "none";
+                    document.getElementById("error-message").style.display = "block";
+                    document.getElementById("error-message").innerText = "Please enter a valid stock symbol.";
+                };
+            });
+        </script>
     {% endif %}
 </body>
 </html>

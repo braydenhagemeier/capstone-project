@@ -32,15 +32,16 @@ def stock_chart():
         response = requests.get(BASE_URL)
         data = response.json()
 
-        if "results" not in data:
-            return f"Error fetching stock data for {ticker}"
+        # Check if API call was successful
+        if "results" not in data or not data["results"]:
+            return f"Error: '{ticker}' is not a valid stock ticker or no data is available."
 
         results = data["results"]
         dates = [datetime.datetime.fromtimestamp(item["t"] / 1000).strftime('%Y-%m-%d') for item in results]
         prices = [item["c"] for item in results]
 
         if not dates or not prices:
-            return f"No historical data available for {ticker}"
+            return f"Error: No historical data available for '{ticker}'."
 
         plt.figure(figsize=(8, 4))
         plt.plot(dates, prices, marker='o', linestyle='-', color='blue', label=ticker)
