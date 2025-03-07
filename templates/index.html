@@ -26,6 +26,12 @@
     <button type="submit" class="login-button">Log In</button>
     </form>
 
+    {% if error_message %}
+          <div class="error-message" style="color: red;">
+              {{ error_message }}
+          </div>
+      {% endif %}
+
     <div class="login-bottom-link"> 
       <!-- Dont have an account?&nbsp;<a href="templates/register.html">Sign Up</a>  -->
       Don't have an account?&nbsp;

@@ -38,7 +38,7 @@ def user_sign_up():
     
     user_data = {
         "email": email,
-        "password": hashed_password.decode("utf-8")  # Store as a string
+        "password": hashed_password.decode("utf-8") 
     }
     collection.insert_one(user_data)
 
@@ -60,7 +60,16 @@ def user_log_in():
     db = client["Capstone-DB"]
     collection = db["my_collection"]
     
-    for doc in collection.find():
-        print(doc)
-        
-    return render_template("mode_select.html")
+    user = collection.find_one({"email": email})
+
+    if not user:
+        error_message = "Email not found. Please register first."
+        return render_template("index.html", error_message=error_message)
+
+    stored_hashed_password = user.get("password", "")
+
+    if bcrypt.checkpw(password.encode("utf-8"), stored_hashed_password.encode("utf-8")):
+        return render_template("mode_select.html")  
+    else:
+        error_message = "Invalid password. Please try again."
+        return render_template("index.html", error_message=error_message)
