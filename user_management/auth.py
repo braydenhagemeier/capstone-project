@@ -38,3 +38,19 @@ def user_sign_up():
     # print("Document inserted")
     
     return render_template("mode_select.html")
+
+
+def user_log_in():
+    email = request.args.get("email", "")
+    password = request.args.get("password", "")
+    
+    print(f"Email: {email}")
+    print(f"Password: {password}")
+    
+    db = client["Capstone-DB"]
+    collection = db["my_collection"]
+    
+    for doc in collection.find():
+        print(doc)
+        
+    return render_template("mode_select.html")

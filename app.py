@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
-from user_management.auth import user_sign_up
+from user_management.auth import user_sign_up, user_log_in
 
 
 # Sets template folder to working directory
@@ -11,6 +11,7 @@ app.add_url_rule('/stock_viewer', 'stock_viewer', stock_viewer, methods=["GET"])
 app.add_url_rule('/stock_chart', 'stock_chart', stock_chart)
 
 app.add_url_rule('/user_sign_up', 'user_sign_up', user_sign_up, methods=["GET"])
+app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["GET"])
 
 @app.route('/')
 def home():
