@@ -14,30 +14,58 @@
         <div class="log-out-button"></div>
     </nav>
 
-    <div class="search-stock-div"></div>
+    <div class="search-stock-div">
+        <div class="container mt-5">
+            <h1 class="text-center">Stock Information</h1>
+            <form action="/portfolio_live" method="get" class="text-center mb-4">
+                <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
+                <button type="submit" class="btn btn-primary">Get Stock Info</button>
+            </form>
+    
+            {% if ticker %}
+    
+            {% if stock_price %}
+            <p>Current Price: ${{ stock_price }}</p>
+            <img src="{{ url_for('stock_chart') }}?ticker={{ ticker }}" alt="Stock Chart" class="img-fluid">
+            {% else %}
+            <p>Could not fetch stock price. Please enter a valid ticker symbol.</p>
+            {% endif %}
+            {% endif %}
+    
+        </div>
+    </div>
 
-    <div class="portfolio-overview-div"></div>
+    <div class="portfolio-overview-div">
+        <div class="portfolio-overview-div-box-1">
+            <div class="top-div-in-portfolio-overview">
+                Total Value
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-2">
+            <div class="top-div-in-portfolio-overview">
+
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-3">
+            <strong>Portfolio Overview</strong>
+        </div>
+
+        <div class="portfolio-overview-div-box-4">
+            <div class="top-div-in-portfolio-overview">
+
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-5">
+            <div class="top-div-in-portfolio-overview">
+
+            </div>
+        </div>
+    </div>
 
     <div class="portfolio-list-div"></div>
-
-    <div class="container mt-5">
-        <h1 class="text-center">Stock Information</h1>
-        <form action="/portfolio_live" method="get" class="text-center mb-4">
-            <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
-            <button type="submit" class="btn btn-primary">Get Stock Info</button>
-        </form>
-
-        {% if ticker %}
-
-        {% if stock_price %}
-        <p>Current Price: ${{ stock_price }}</p>
-        <img src="{{ url_for('stock_chart') }}?ticker={{ ticker }}" alt="Stock Chart" class="img-fluid">
-        {% else %}
-        <p>Could not fetch stock price. Please enter a valid ticker symbol.</p>
-        {% endif %}
-        {% endif %}
-
-    </div>
 
 </body>
 </html>
