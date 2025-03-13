@@ -11,7 +11,8 @@
     <div class="header"></div>
 
     <nav class="navbar">
-        <div class="log-out-button"></div>
+        <!-- <div class="log-out-button"><strong>Sign Out</strong></div> -->
+        <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
     </nav>
 
     <div class="search-stock-div">
@@ -38,13 +39,13 @@
     <div class="portfolio-overview-div">
         <div class="portfolio-overview-div-box-1">
             <div class="top-div-in-portfolio-overview">
-                Total Value
+                <strong>Total Value</strong>
             </div>
         </div>
 
         <div class="portfolio-overview-div-box-2">
             <div class="top-div-in-portfolio-overview">
-
+                <strong>Percent Change</strong>
             </div>
         </div>
 
@@ -54,13 +55,13 @@
 
         <div class="portfolio-overview-div-box-4">
             <div class="top-div-in-portfolio-overview">
-
+                <strong>Day Change?</strong>
             </div>
         </div>
 
         <div class="portfolio-overview-div-box-5">
             <div class="top-div-in-portfolio-overview">
-
+                <strong>Cash</strong>
             </div>
         </div>
     </div>

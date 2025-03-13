@@ -16,7 +16,7 @@ body {
 }
 
 .login-header {
-    border: 2px solid black;
+    border-bottom: 2px solid black;
     height: 50px;
     display: flex;
     justify-content: center;
