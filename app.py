@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
+from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
 from user_management.auth import user_sign_up, user_log_in
 
 
@@ -10,6 +11,8 @@ app = Flask(__name__)
 app.add_url_rule('/stock_viewer', 'stock_viewer', stock_viewer, methods=["GET"])
 app.add_url_rule('/stock_chart', 'stock_chart', stock_chart)
 
+app.add_url_rule('/stock_viewer_historical', 'stock_viewer_historical', stock_viewer_historical, methods=["GET"])
+app.add_url_rule('/stock_chart_historical', 'stock_chart_historical', stock_chart_historical)
 app.add_url_rule('/user_sign_up', 'user_sign_up', user_sign_up, methods=["GET"])
 app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["GET"])
 
@@ -17,17 +20,21 @@ app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["GET"])
 def home():
     return render_template('index.html')
 
-@app.route('/register')  
+@app.route('/register')
 def register():
     return render_template('register.html')
 
 @app.route('/portfolio_live')
 def portfolio_live():
-    ticker = request.args.get('ticker')
-    price = None
-    if ticker:
-        price = get_stock_price(ticker)
+    ticker = request.args.get('ticker', "").upper()
+    price = get_stock_price(ticker) if ticker else None
     return render_template('portfolio_live.html', ticker=ticker, stock_price=price)
+
+@app.route('/portfolio_historical')
+def portfolio_historical():
+    ticker = request.args.get('ticker', "").upper()
+    price = get_stock_price_historical(ticker) if ticker else None
+    return render_template('portfolio_historical.html', ticker=ticker, stock_price=price)
 
 @app.route('/mode_select')
 def mode_select():
