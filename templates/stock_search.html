@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Search</title>
+    <link rel="stylesheet" type="text/css" href="../static/stock_search.css">
+    <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('portfolio_live') }}" class="back-button"><strong>Portfolio</strong></a>
+        <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
+    </nav>
+
+    <!-- <div class="search-stock-div">
+        <div class="container mt-5">
+            <h1 class="text-center">Stock Information</h1>
+            <form action="/stock_search" method="get" class="text-center mb-4">
+                <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
+                <button type="submit" class="btn btn-primary">Get Stock Info</button>
+            </form>
+    
+            {% if ticker %}
+    
+                {% if stock_price %}
+                    <p>Current Price: ${{ stock_price }}</p>
+                    <img src="{{ url_for('stock_chart') }}?ticker={{ ticker }}" alt="Stock Chart" class="img-fluid">
+                {% else %}
+                    <p>Could not fetch stock price. Please enter a valid ticker symbol.</p>
+                {% endif %}
+            {% endif %}
+    
+        </div>
+    </div> -->
+
+    <div class="search-stock-div">
+        <div class="container">
+            <h1 class="title">Stock Information</h1>
+            <form action="/stock_search" method="get" class="search-form">
+                <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
+                <button type="submit">Get Stock Info</button>
+            </form>
+    
+            {% if ticker %}
+                <div class="stock-info-box">
+                    {% if stock_price %}
+                        <p class="stock-price">Current Price: ${{ stock_price }}</p>
+                        <img src="{{ url_for('stock_chart') }}?ticker={{ ticker }}" alt="Stock Chart" class="stock-chart">
+                    {% else %}
+                        <p class="error-message">Could not fetch stock price. Please enter a valid ticker symbol.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+</body>
+</html>
+

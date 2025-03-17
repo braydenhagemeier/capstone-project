@@ -40,5 +40,11 @@ def portfolio_historical():
 def mode_select():
     return render_template('mode_select.html')
 
+@app.route('/stock_search')
+def stock_search():
+    ticker = request.args.get('ticker', "").upper()
+    price = get_stock_price(ticker) if ticker else None
+    return render_template('stock_search.html', ticker=ticker, stock_price=price)
+
 if __name__ == "__main__":
     app.run(debug=False)

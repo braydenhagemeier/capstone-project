@@ -15,7 +15,7 @@ finnhub_key = os.getenv("FINNHUB_KEY")
 
 def stock_viewer():
     ticker = request.args.get("ticker", "").upper()
-    return render_template("portfolio_live.html", ticker=ticker)
+    return render_template("stock_search.html", ticker=ticker)
 
 def stock_chart():
     ticker = request.args.get("ticker", "").upper()
