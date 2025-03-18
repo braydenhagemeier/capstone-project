@@ -10,6 +10,26 @@ body {
     justify-content: flex-end;
 }
 
+.mode_select {
+    border: 2px solid green;
+    height: 100%;
+    width: 150px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: larger;
+    color: white;
+    background-color: green;
+    text-decoration: none;
+}
+
+.mode_select:hover {
+    background-color: white;
+    color: green;
+    cursor: pointer;
+}
+
 .search-button {
     border: 2px solid blue;
     height: 100%;
