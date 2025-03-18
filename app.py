@@ -44,7 +44,11 @@ def mode_select():
 def stock_search():
     ticker = request.args.get('ticker', "").upper()
     price = get_stock_price(ticker) if ticker else None
-    return render_template('stock_search.html', ticker=ticker, stock_price=price)
+    stock_chart_base64 = stock_chart(ticker) if ticker else None
+    
+    # return render_template('stock_search.html', ticker=ticker, stock_price=price)
+    return render_template('stock_search.html', ticker=ticker, stock_price=price, stock_chart_base64=stock_chart_base64)
+
 
 if __name__ == "__main__":
     app.run(debug=False)

@@ -8,6 +8,7 @@ matplotlib.use('Agg') #So tkinter doesnt try opening up the plot in a tkinter wi
 import matplotlib.pyplot as plt
 import io
 import requests
+import base64 
 
 load_dotenv()
 polygon_key = os.getenv("POLYGON_KEY")
@@ -17,10 +18,11 @@ def stock_viewer():
     ticker = request.args.get("ticker", "").upper()
     return render_template("stock_search.html", ticker=ticker)
 
-def stock_chart():
+def stock_chart(ticker):
     ticker = request.args.get("ticker", "").upper()
     if not ticker:
-        return "Please provide a stock ticker."
+        # return "Please provide a stock ticker."
+        return None
 
     try:
         today = datetime.date.today()
@@ -32,13 +34,15 @@ def stock_chart():
         response = requests.get(BASE_URL)
         data = response.json()
         if "results" not in data:
-            return f"Error fetching stock data for {ticker}"
+            # return f"Error fetching stock data for {ticker}"
+            return None
 
         results = data["results"]
         dates = [datetime.datetime.fromtimestamp(item["t"] / 1000).strftime('%Y-%m-%d') for item in results]
         prices = [item["c"] for item in results]
         if not dates or not prices:
-            return f"No historical data available for {ticker}"
+            # return f"No historical data available for {ticker}"
+            return None
 
         plt.style.use("seaborn-darkgrid")
         fig, ax = plt.subplots(figsize=(6, 3.5))
@@ -56,10 +60,15 @@ def stock_chart():
         plt.savefig(img, format="png", bbox_inches="tight", dpi=120)
         img.seek(0)
         plt.close()
-        return send_file(img, mimetype="image/png")
+        # return send_file(img, mimetype="image/png")
+        
+        # Encode image to base64
+        img_base64 = base64.b64encode(img.getvalue()).decode("utf-8")
+        return img_base64
 
     except Exception as e:
-        return f"Error fetching stock data: {str(e)}"
+        # return f"Error fetching stock data: {str(e)}"
+        return None
 
 
 def get_stock_price(ticker):

@@ -42,7 +42,7 @@
                 <button type="submit">Get Stock Info</button>
             </form>
     
-            {% if ticker %}
+            <!-- {% if ticker %}
                 <div class="stock-info-box">
                     {% if stock_price %}
                         <p class="stock-price">Current Price: ${{ stock_price }}</p>
@@ -51,7 +51,21 @@
                         <p class="error-message">Could not fetch stock price. Please enter a valid ticker symbol.</p>
                     {% endif %}
                 </div>
-            {% endif %}
+            {% endif %} -->
+            {% if ticker %}
+            <div class="stock-info-box">
+                {% if stock_price %}
+                    <p class="stock-price">Current Price: ${{ stock_price }}</p>
+                    {% if stock_chart_base64 %}
+                        <img src="data:image/png;base64,{{ stock_chart_base64 }}" alt="Stock Chart" class="stock-chart">
+                    {% else %}
+                        <p class="error-message">Could not generate stock chart.</p>
+                    {% endif %}
+                {% else %}
+                    <p class="error-message">Could not fetch stock price. Please enter a valid ticker symbol.</p>
+                {% endif %}
+            </div>
+        {% endif %}
         </div>
     </div>
     
