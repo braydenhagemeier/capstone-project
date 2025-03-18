@@ -1,12 +1,14 @@
+import bcrypt
 from flask import Flask, render_template, request
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
-from user_management.auth import user_sign_up, user_log_in
-
+from user_management.auth import user_sign_up, user_log_in, client
+from flask import session
 
 # Sets template folder to working directory
 # Thats where it looks for index.html
 app = Flask(__name__)
+app.secret_key = "dajsnfipsdbfpiahfosndfias" #I made this up
 
 app.add_url_rule('/stock_viewer', 'stock_viewer', stock_viewer, methods=["GET"])
 app.add_url_rule('/stock_chart', 'stock_chart', stock_chart)
@@ -26,9 +28,16 @@ def register():
 
 @app.route('/portfolio_live')
 def portfolio_live():
-    ticker = request.args.get('ticker', "").upper()
-    price = get_stock_price(ticker) if ticker else None
-    return render_template('portfolio_live.html', ticker=ticker, stock_price=price)
+    email = session.get('email')  # Get email from session
+    if not email:
+        return render_template("index.html", error_message="Please log in first.")
+
+    db = client["Capstone-DB"]
+    collection = db["my_collection"]
+    user_data = collection.find_one({"email": email})
+    cash = user_data.get("cash", 0) if user_data else 0  # Default to 0 if user not found
+    return render_template('portfolio_live.html', cash=cash)
+
 
 @app.route('/portfolio_historical')
 def portfolio_historical():

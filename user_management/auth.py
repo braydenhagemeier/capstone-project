@@ -5,7 +5,7 @@ import os
 from flask import request, render_template
 #pip install bcrypt
 import bcrypt
-
+from flask import session
 load_dotenv()
 
 uri = os.getenv("MONGO_URI")
@@ -30,6 +30,7 @@ def user_sign_up():
     collection = db["my_collection"]
         
     existing_user = collection.find_one({"email": email})
+    session["email"] = email
     if existing_user:
         error_message = "Email already registered. Please log in."
         return render_template("register.html", error_message=error_message)
@@ -63,7 +64,7 @@ def user_log_in():
     collection = db["my_collection"]
     
     user = collection.find_one({"email": email})
-
+    session["email"] = email
     if not user:
         error_message = "Email not found. Please register first."
         return render_template("index.html", error_message=error_message)
