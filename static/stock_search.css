@@ -18,26 +18,6 @@ body {
     margin-top: 40px;
 }
 
-/* .log-out-button {
-    border: 2px solid red;
-    height: 100%;
-    width: 120px;
-    text-align: center;
-    display: flex;
-    align-items: center; 
-    justify-content: center;
-    font-size: larger;
-    color: white;
-    background-color: red;
-    text-decoration: none;
-}
-
-.log-out-button:hover {
-    background-color: white;
-    color: red;
-    cursor: pointer;
-} */
-
 .back-button {
     border: 2px solid blue;
     height: 100%;
@@ -118,3 +98,38 @@ body {
     color: red;
     font-weight: bold;
 }
+
+
+
+.trade-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.buy-button, .sell-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.buy-button {
+    background-color: green;
+}
+
+.sell-button {
+    background-color: red;
+}
+
+.buy-button:hover {
+    background-color: darkgreen;
+}
+
+.sell-button:hover {
+    background-color: darkred;
+}
+

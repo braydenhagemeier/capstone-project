@@ -3,7 +3,9 @@ from flask import Flask, render_template, request
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
 from user_management.auth import user_sign_up, user_log_in, client
+from stock_trading.transactions import buy_stock
 from flask import session
+from bson import ObjectId
 
 # Sets template folder to working directory
 # Thats where it looks for index.html
@@ -17,6 +19,7 @@ app.add_url_rule('/stock_viewer_historical', 'stock_viewer_historical', stock_vi
 app.add_url_rule('/stock_chart_historical', 'stock_chart_historical', stock_chart_historical)
 app.add_url_rule('/user_sign_up', 'user_sign_up', user_sign_up, methods=["GET"])
 app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["GET"])
+
 
 @app.route('/')
 def home():
@@ -57,6 +60,15 @@ def stock_search():
     
     # return render_template('stock_search.html', ticker=ticker, stock_price=price)
     return render_template('stock_search.html', ticker=ticker, stock_price=price, stock_chart_base64=stock_chart_base64)
+
+
+@app.route('/buy_stock', methods=['POST'])
+def buy_stock_route():
+    ticker = request.form.get('ticker', "").upper()
+    result = buy_stock(ticker, 1)
+
+    return render_template('stock_search.html', ticker=ticker, message=result.get("success", result.get("error")), purchase_success=True)
+
 
 
 if __name__ == "__main__":

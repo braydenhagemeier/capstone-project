@@ -41,7 +41,8 @@ def user_sign_up():
         "email": email,
         "password": hashed_password.decode("utf-8"),
         "cash": 1000,
-        "p_total": 0        
+        "p_total": 0,
+        "purchases": []    
     }
     collection.insert_one(user_data)
 
