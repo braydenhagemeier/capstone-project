@@ -31,15 +31,19 @@ def register():
 
 @app.route('/portfolio_live')
 def portfolio_live():
-    email = session.get('email')  # Get email from session
+    email = session.get('email')
     if not email:
-        return render_template("index.html", error_message="Please log in first.")
+        return render_template('index.html', error_message="Please log in first.")
 
     db = client["Capstone-DB"]
-    collection = db["my_collection"]
-    user_data = collection.find_one({"email": email})
-    cash = user_data.get("cash", 0) if user_data else 0  # Default to 0 if user not found
-    return render_template('portfolio_live.html', cash=cash)
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return render_template('index.html', error_message="User not found.")
+
+    purchases = user.get("purchases", [])
+    cash = user.get("cash", 0)
+    return render_template('portfolio_live.html', purchases=purchases, cash=cash)
 
 
 @app.route('/portfolio_historical')

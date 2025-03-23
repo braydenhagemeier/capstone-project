@@ -48,7 +48,28 @@
         </div>
     </div>
 
-    <div class="portfolio-list-div"></div>
+    <div class="portfolio-list-div">
+        {% if purchases %}
+        <table>
+            <tr>
+                <th>Ticker</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Purchase Date</th>
+            </tr>
+            {% for stock in purchases %}
+            <tr>
+                <td>{{ stock.ticker }}</td>
+                <td>{{ stock.quantity }}</td>
+                <td>${{ stock.price }}</td>
+                <td>{{ stock.date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No stocks purchased yet.</p>
+        {% endif %}
+    </div>
 
 </body>
 </html>
