@@ -42,7 +42,7 @@ def portfolio_live():
         return render_template('index.html', error_message="User not found.")
 
     purchases = user.get("purchases", [])
-    cash = user.get("cash", 0)
+    cash = round(user.get("cash", 0), 2)
     return render_template('portfolio_live.html', purchases=purchases, cash=cash)
 
 

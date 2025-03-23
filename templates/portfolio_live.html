@@ -50,7 +50,7 @@
 
     <div class="portfolio-list-div">
         {% if purchases %}
-        <table>
+        <table class="portfolio-table">
             <tr>
                 <th>Ticker</th>
                 <th>Quantity</th>
@@ -61,13 +61,13 @@
             <tr>
                 <td>{{ stock.ticker }}</td>
                 <td>{{ stock.quantity }}</td>
-                <td>${{ stock.price }}</td>
-                <td>{{ stock.date }}</td>
+                <td>${{ "%.2f"|format(stock.price) }}</td>
+                <td>{{ stock.date.strftime('%-m/%d/%Y') }}</td>
             </tr>
             {% endfor %}
         </table>
         {% else %}
-            <p>No stocks purchased yet.</p>
+        <p class="no-stocks">No stocks purchased yet.</p>
         {% endif %}
     </div>
 
