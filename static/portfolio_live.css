@@ -70,14 +70,6 @@ body {
     cursor: pointer;
 }
 
-/* .search-stock-div {
-    border: 2px solid red;
-    height: 80px;
-    width: 50%;
-    margin: 0 auto;
-    margin-top: 40px;
-} */
-
 .portfolio-overview-div {
     border: 2px solid blue;
     margin: 0 auto;
@@ -167,4 +159,24 @@ body {
     font-weight: bold;
     color: #555;
     margin-top: 20px;
+}
+
+.reset-button {
+    border: 2px solid orange;
+    height: 100%;
+    width: 120px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: larger;
+    color: white;
+    background-color: orange;
+    text-decoration: none;
+}
+
+.reset-button:hover {
+    background-color: white;
+    color: orange;
+    cursor: pointer;
 }

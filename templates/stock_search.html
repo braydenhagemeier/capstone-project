@@ -33,12 +33,21 @@
                         <p class="error-message">Could not generate stock chart.</p>
                     {% endif %}
 
-                    <div class="trade-buttons">
+                    <!-- <div class="trade-buttons">
                         <form action="{{ url_for('buy_stock_route') }}" method="post">
                             <input type="hidden" name="ticker" value="{{ ticker }}">
                             <button type="submit" class="buy-button">Buy</button>
                         </form>
-                        <button class="sell-button">Sell</button>
+                    </div> -->
+                    <div class="trade-buttons">
+                        <form action="{{ url_for('buy_stock_route') }}" method="post">
+                            <input type="hidden" name="ticker" value="{{ ticker }}">
+                            
+                            <!-- Quantity input box -->
+                            <input type="number" name="quantity" min="1" value="1" required class="quantity-input">
+                    
+                            <button type="submit" class="buy-button">Buy</button>
+                        </form>
                     </div>
 
                     {% if message %}

@@ -9,7 +9,7 @@
 </head>
 <body>
     <nav class="navbar">
-        <!-- <div class="log-out-button"><strong>Sign Out</strong></div> -->
+        <a href="{{ url_for('reset') }}" class="reset-button"><strong>Reset</strong></a>
         <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
         <a href="{{ url_for('stock_search') }}" class="search-button"><strong>Search Stocks</strong></a>
         <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
