@@ -40,7 +40,7 @@ def user_sign_up():
     user_data = {
         "email": email,
         "password": hashed_password.decode("utf-8"),
-        "cash": 1000,
+        "cash": 10000,
         "p_total": 0,
         "purchases": []    
     }

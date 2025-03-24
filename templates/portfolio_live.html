@@ -62,7 +62,8 @@
                 <td>{{ stock.ticker }}</td>
                 <td>{{ stock.quantity }}</td>
                 <td>${{ "%.2f"|format(stock.price) }}</td>
-                <td>{{ stock.date.strftime('%-m/%d/%Y') }}</td>
+                <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
+
             </tr>
             {% endfor %}
         </table>
