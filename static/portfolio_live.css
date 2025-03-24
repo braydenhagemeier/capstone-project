@@ -180,3 +180,12 @@ body {
     color: orange;
     cursor: pointer;
 }
+
+.bottom-div-in-portfolio-overview {
+    flex: 1;
+    display: flex;
+    justify-content: center;  
+    align-items: center;  
+    text-align: center;
+    font-size: xx-large;
+}

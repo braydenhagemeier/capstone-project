@@ -43,7 +43,9 @@ def portfolio_live():
 
     purchases = user.get("purchases", [])
     cash = round(user.get("cash", 0), 2)
-    return render_template('portfolio_live.html', purchases=purchases, cash=cash)
+    p_total = round(user.get("p_total", 0), 2)
+    total_value = round(cash + p_total, 2)
+    return render_template('portfolio_live.html', purchases=purchases, cash=cash, p_total=p_total, total_value=total_value)
 
 
 @app.route('/portfolio_historical')

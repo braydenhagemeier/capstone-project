@@ -49,7 +49,8 @@ def buy_stock(ticker, quantity):
                     "date": datetime.utcnow()
                 }
             },
-            "$inc": {"cash": -total_cost}  
+            "$inc": {"cash": -total_cost,
+            "p_total": total_cost}
         }
     )
 
