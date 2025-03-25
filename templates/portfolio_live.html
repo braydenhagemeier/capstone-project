@@ -29,6 +29,12 @@
             <div class="top-div-in-portfolio-overview">
                 <strong>Percent Gain/loss</strong>
             </div>
+            <div class="bottom-div-in-portfolio-overview">
+                <span
+                    style="{% if percent_change >= 0 %}color: green;{% else %}color: red;{% endif %}">
+                    {{ "%.2f"|format(percent_change) }}%
+                </span>
+            </div>
         </div>
 
         <div class="portfolio-overview-div-box-3">
@@ -60,7 +66,8 @@
             <tr>
                 <th>Ticker</th>
                 <th>Quantity</th>
-                <th>Price</th>
+                <th>Purchase Price</th>
+                <th>Current Price</th>
                 <th>Purchase Date</th>
             </tr>
             {% for stock in purchases %}
@@ -68,6 +75,7 @@
                 <td>{{ stock.ticker }}</td>
                 <td>{{ stock.quantity }}</td>
                 <td>${{ "%.2f"|format(stock.price_bought) }}</td>
+                <td>${{ "%.2f"|format(stock.live_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
 
             </tr>

@@ -47,7 +47,14 @@ def portfolio_live():
     cash = round(user.get("cash", 0), 2)
     p_total = round(user.get("p_total", 0), 2)
     total_value = round(cash + p_total, 2)
-    return render_template('portfolio_live.html', purchases=purchases, cash=cash, p_total=p_total, total_value=total_value)
+    current_portfolio_value = 0
+    for stock in purchases:
+        current_portfolio_value += stock["live_price"] * stock["quantity"]
+    percent_change = 0
+    if p_total > 0:
+        percent_change = ((current_portfolio_value - p_total) / p_total) * 100
+
+    return render_template('portfolio_live.html', purchases=purchases, cash=cash, p_total=p_total, total_value=total_value, percent_change=percent_change)
 
 
 @app.route('/portfolio_historical')
