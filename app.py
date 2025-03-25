@@ -3,9 +3,11 @@ from flask import Flask, render_template, request
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
 from user_management.auth import user_sign_up, user_log_in, client
-from stock_trading.transactions import buy_stock, reset
+from stock_trading.transactions import buy_stock, reset, update_live_stock_price
 from flask import session
 from bson import ObjectId
+import threading
+import time
 
 # Sets template folder to working directory
 # Thats where it looks for index.html
@@ -72,7 +74,15 @@ def buy_stock_route():
 
     return render_template('stock_search.html', ticker=ticker, message=result.get("success", result.get("error")), purchase_success=True)
 
+def run_price_updater():
+    while True:
+        # print(f"Fetching stock prices at {time.strftime('%Y-%m-%d %H:%M:%S')}")
+        update_live_stock_price()
+        time.sleep(600)  # Sleep for 10 minutes (600 seconds)
+        # time.sleep(300)
 
+# Start the background thread
+threading.Thread(target=run_price_updater, daemon=True).start()
 
 if __name__ == "__main__":
     app.run(debug=False)
