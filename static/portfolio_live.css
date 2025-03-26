@@ -84,7 +84,7 @@ body {
     border: 2px solid green;
     margin: 0 auto;
     margin-top: 40px;
-    height: 300px;
+    height: 500px;
     width: 80%;
 }
 
@@ -128,10 +128,28 @@ body {
     border-collapse: collapse;
     margin: 0 auto;
     background-color: #f8f9fa;
-    border-radius: 10px;
     overflow: hidden;
     text-align: center;
+    table-layout: fixed;
+}
+
+.table-wrapper {
+    border: 2px solid green;
+    max-height: 400px; 
+    height: 400px;
+    overflow-y: auto; 
+    width: 80%;
+    border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
 }
 
 .portfolio-table th, .portfolio-table td {
@@ -155,10 +173,10 @@ body {
 
 .no-stocks {
     text-align: center;
-    font-size: 1.2em;
+    font-size: larger;
     font-weight: bold;
     color: #555;
-    margin-top: 20px;
+    margin-top: -200px;
 }
 
 .reset-button {
@@ -188,4 +206,11 @@ body {
     align-items: center;  
     text-align: center;
     font-size: xx-large;
+}
+
+.text-green {
+    color: green;
+}
+.text-red {
+    color: red;
 }
