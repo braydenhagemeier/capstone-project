@@ -3,11 +3,13 @@ body {
 }
 
 .navbar {
-    border: 2px solid black;
+    /* border: 2px solid black; */
     height: 60px;
     display: flex;
     align-items: stretch;
     justify-content: flex-end;
+    background-color: #CEE1F2;
+    box-shadow: 1px 1px 2px #333333;
 }
 
 .mode_select {
@@ -71,27 +73,29 @@ body {
 }
 
 .portfolio-overview-div {
-    border: 2px solid blue;
+    /* border: 2px solid blue; */
     margin: 0 auto;
-    margin-top: 40px;
+    margin-top: 60px;
     height: 120px;
     width: 65%;
     display: flex;
     justify-content: space-between;
+    /* box-shadow: 1px 1px 2px #333333; */
 }
 
 .portfolio-list-div {
-    border: 2px solid green;
+    /* border: 2px solid green; */
     margin: 0 auto;
-    margin-top: 40px;
+    margin-top: 15px;
     height: 500px;
     width: 80%;
 }
 
 .portfolio-overview-div > div {
     flex: 1; 
-    border: 2px solid black;
+    /* border: 2px solid black; */
     height: 100%;
+    background-color: #F2F2F2;
 }
 
 .portfolio-overview-div-box-3 {
@@ -100,13 +104,14 @@ body {
     display: flex;
     align-items: center; 
     justify-content: center;
+    background-color: #DFF2F0 !important;
 }
 
 .top-div-in-portfolio-overview {
     margin-top: auto;
     width: 100%;
     height: 40px;
-    border: 2px solid grey;
+    /* border: 2px solid grey; */
     text-align: center;
     display: flex;
     align-items: center; 
@@ -134,7 +139,7 @@ body {
 }
 
 .table-wrapper {
-    border: 2px solid green;
+    /* border: 2px solid green; */
     max-height: 400px; 
     height: 400px;
     overflow-y: auto; 

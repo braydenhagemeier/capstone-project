@@ -3,8 +3,10 @@ body {
   }
 
 .navbar {
-    border: 2px solid black;
+    /* border: 2px solid black; */
     height: 60px;
+    background-color: #CEE1F2;
+    box-shadow: 1px 1px 2px #333333;
 }
 
 
@@ -12,7 +14,7 @@ body {
     display: flex;
     justify-content: space-between; 
     align-items: center; 
-    height: 250px; 
+    height: 225px; 
     margin-left: 25%; 
     margin-right: 25%;
     margin-top: 175px;
@@ -21,18 +23,19 @@ body {
 .box {
     width: 37%;
     height: 100%; 
-    border: 2px solid black; 
+    /* border: 2px solid black;  */
     display: flex;
     justify-content: center; 
     align-items: center;
-    background-color: lightgrey;
+    background-color: #DFF2F0;
+    box-shadow: 1px 1px 2px #333333;
 }
 
 .btn {
     padding: 30px 20px;
     font-size: 20px;
-    background-color: cyan;
-    border: 2px solid cyan;
+    background-color: #CEE1F2;
+    border: 2px solid #CEE1F2;
     color: black;
     cursor: pointer;
     transition: background-color 0.3s;

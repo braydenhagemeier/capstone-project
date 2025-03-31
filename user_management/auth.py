@@ -14,9 +14,12 @@ client = MongoClient(uri, server_api=ServerApi('1'))
 
 
 def user_sign_up():
-    email = request.args.get("email", "")
-    password = request.args.get("password", "")
-    re_password = request.args.get("re-password", "")
+    # email = request.args.get("email", "")
+    # password = request.args.get("password", "")
+    # re_password = request.args.get("re-password", "")
+    email = request.form.get("email", "")
+    password = request.form.get("password", "")
+    re_password = request.form.get("re-password", "")
     
     if password != re_password:
         error_message = "Passwords do not match, please try again."
@@ -55,8 +58,10 @@ def user_sign_up():
 
 
 def user_log_in():
-    email = request.args.get("email", "")
-    password = request.args.get("password", "")
+    # email = request.args.get("email", "")
+    # password = request.args.get("password", "")
+    email = request.form.get("email", "")
+    password = request.form.get("password", "")
     
     # print(f"Email: {email}")
     # print(f"Password: {password}")

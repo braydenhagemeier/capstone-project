@@ -18,8 +18,8 @@ app.add_url_rule('/stock_viewer', 'stock_viewer', stock_viewer, methods=["GET"])
 app.add_url_rule('/stock_chart', 'stock_chart', stock_chart)
 app.add_url_rule('/stock_viewer_historical', 'stock_viewer_historical', stock_viewer_historical, methods=["GET"])
 app.add_url_rule('/stock_chart_historical', 'stock_chart_historical', stock_chart_historical)
-app.add_url_rule('/user_sign_up', 'user_sign_up', user_sign_up, methods=["GET"])
-app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["GET"])
+app.add_url_rule('/user_sign_up', 'user_sign_up', user_sign_up, methods=["POST"])
+app.add_url_rule('/user_log_in', 'user_log_in', user_log_in, methods=["POST"])
 app.add_url_rule('/reset', 'reset', reset)
 
 

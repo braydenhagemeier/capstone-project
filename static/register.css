@@ -3,25 +3,32 @@ body {
 }
 
 .navbar {
-    border: 2px solid black;
+    /* border: 2px solid black; */
     height: 60px;
+    background-color: #CEE1F2;
+    box-shadow: 1px 1px 2px #333333;
 }
 
 .register-outer-border {
-    border: 2px solid black;
+    /* border: 2px solid black; */
     height: 500px;
     width: 30%;
     margin: 0 auto;
     margin-top: 90px;
+    background-color: #CEE1F2;
+    box-shadow: 1px 1px 2px #333333;
 }
 
 .register-header {
-    border-bottom: 2px solid black;
+    /* border-bottom: 2px solid black; */
     height: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: xx-large;
+    position: relative;
+    padding-top: 30px;
+    padding-bottom: 25px;
 }
 
 .register-text-box-E, .register-text-box-P, .register-text-box-RP {
@@ -35,23 +42,31 @@ body {
 }
 
 .register-text-box-E {
-    margin-top: 25px;
+    margin-top: 15px;
+    font-weight: bolder;
 }
 
 .register-text-box-P {
-    margin-top: 25px;
+    margin-top: 15px;
+    font-weight: bolder;
 }
 
 .register-text-box-RP {
-    margin-top: 25px;
+    margin-top: 15px;
+    font-weight: bolder;
 }
 
 .register-input {
-    width: 100%;
+    width: 70%;
     padding: 8px;
     margin-top: 5px;
     border: 1px solid #ccc;
     border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 15%
+
 }
 
 .register-button {
@@ -61,8 +76,8 @@ body {
     justify-content: center;
     align-items: center;
     padding: 10px;
-    margin-top: 15px;
-    background-color: blue;
+    margin-top: 30px;
+    background-color: #8C9CBA;
     color: white;
     border: none;
     border-radius: 5px;
@@ -80,4 +95,20 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.underline {
+    width: 50%;
+    height: 2px;
+    background-color: black;
+    position: absolute;
+    bottom: 0;
+}
+
+.underline2 {
+    width: 50%; 
+    height: 2px;
+    background-color: black; 
+    margin: 10px auto; 
+    margin-top: 30px;
 }
