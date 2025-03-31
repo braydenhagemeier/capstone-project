@@ -84,7 +84,7 @@
                 <td>${{ "%.2f"|format(stock.live_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
                 <td>
-                    <button onclick="sellStock('{{ stock.ticker }}', {{ stock.quantity }})">Sell</button>
+                    <button onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button>
                 </td>
 
             </tr>
