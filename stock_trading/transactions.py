@@ -139,3 +139,60 @@ def update_live_stock_price():
         except requests.exceptions.JSONDecodeError:
             print("Invalid JSON response.")
 
+
+def sell_stock(ticker, quantity):
+    ticker = ticker.upper()
+    email = session['email']
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
+
+    user_purchases = user.get("purchases", [])
+    holdings = []
+    for purchase in user_purchases:
+        if purchase["ticker"] == ticker:
+            holdings.append(purchase)
+
+    total_shares_owned = 0
+    for purchase in holdings:
+        total_shares_owned += purchase["quantity"]
+    if total_shares_owned < quantity:
+        return {"error": "Not enough shares to sell"}
+
+    current_price = get_stock_price(ticker)
+    sell_value = current_price * quantity
+    total_invested = 0
+    shares_to_sell = quantity
+
+    updated_purchases = []
+    for purchase in holdings:
+        if shares_to_sell == 0:
+            updated_purchases.append(purchase)
+            continue
+
+        if purchase["quantity"] <= shares_to_sell:
+            total_invested += purchase["quantity"] * purchase["price_bought"]
+            shares_to_sell -= purchase["quantity"]
+        else:
+            total_invested += shares_to_sell * purchase["price_bought"]
+            purchase["quantity"] -= shares_to_sell
+            updated_purchases.append(purchase)
+            shares_to_sell = 0
+
+    # Remove stocks that were fully sold from the purchase list
+    user_purchases = [p for p in user_purchases if p not in holdings] + updated_purchases
+
+    new_p_total = user["p_total"] - total_invested
+    if new_p_total < 0:
+        new_p_total = 0
+
+    users_collection.update_one(
+        {"email": email},
+        {
+            "$set": {"purchases": user_purchases, "p_total": new_p_total},
+            "$inc": {"cash": sell_value}
+        }
+    )
+    return {"success": f"Sold {quantity} shares of {ticker} at ${current_price:.2f} each."}

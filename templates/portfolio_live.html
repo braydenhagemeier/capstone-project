@@ -74,6 +74,7 @@
                 <th>Purchase Price</th>
                 <th>Current Price</th>
                 <th>Purchase Date</th>
+                <th>Sell</th>
             </tr>
             {% for stock in purchases %}
             <tr>
@@ -82,6 +83,9 @@
                 <td>${{ "%.2f"|format(stock.price_bought) }}</td>
                 <td>${{ "%.2f"|format(stock.live_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
+                <td>
+                    <button onclick="sellStock('{{ stock.ticker }}', {{ stock.quantity }})">Sell</button>
+                </td>
 
             </tr>
             {% endfor %}
@@ -93,6 +97,33 @@
     </div>
 
 </body>
+<script>
+    function sellStock(ticker, quantity) {
+    let quantityToSell = prompt(`Enter the number of shares of ${ticker} to sell:`, quantity);
+    if (!quantityToSell || isNaN(quantityToSell) || quantityToSell <= 0) {
+        alert("Invalid quantity.");
+        return;
+    }
+
+    fetch('/sell_stock', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ticker: ticker, quantity: parseInt(quantityToSell) })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+        } else {
+            alert(data.success);
+            location.reload();
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>
 </html>
 
 
