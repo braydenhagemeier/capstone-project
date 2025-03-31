@@ -9,16 +9,22 @@
 </head>
 <body>
     <nav class="navbar">
-        <a href="{{ url_for('reset') }}" class="reset-button"><strong>Reset</strong></a>
-        <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
-        <a href="{{ url_for('stock_search') }}" class="search-button"><strong>Search Stocks</strong></a>
-        <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
+        <div class="title">
+            <strong>Stock Market Simulation Game</strong>
+          </div>
+        <div class="button-links">
+            <a href="{{ url_for('reset') }}" class="reset-button"><strong>Reset</strong></a>
+            <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
+            <a href="{{ url_for('stock_search') }}" class="search-button"><strong>Search Stocks</strong></a>
+            <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
+        </div>
     </nav>
 
     <div class="portfolio-overview-div">
         <div class="portfolio-overview-div-box-1">
             <div class="top-div-in-portfolio-overview">
                 <strong>Total Invested</strong>
+                <div class="underline1"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ total_invested }}</span>
@@ -28,6 +34,7 @@
         <div class="portfolio-overview-div-box-2">
             <div class="top-div-in-portfolio-overview">
                 <strong>Percent Change</strong>
+                <div class="underline2"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <!-- <span
@@ -48,6 +55,7 @@
         <div class="portfolio-overview-div-box-4">
             <div class="top-div-in-portfolio-overview">
                 <strong>Total Value</strong>
+                <div class="underline3"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ total_value }}</span>
@@ -57,6 +65,7 @@
         <div class="portfolio-overview-div-box-5">
             <div class="top-div-in-portfolio-overview">
                 <strong>Cash</strong>
+                <div class="underline4"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ cash }}</span>

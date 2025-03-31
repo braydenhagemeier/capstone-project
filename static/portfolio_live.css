@@ -1,15 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
 body {
     background-image: url("images1.jfif");
 }
 
+/* -------------------------------- */
+/*            NAVBAR Start          */
+/* -------------------------------- */
 .navbar {
     /* border: 2px solid black; */
     height: 60px;
-    display: flex;
-    align-items: stretch;
-    justify-content: flex-end;
     background-color: #CEE1F2;
     box-shadow: 1px 1px 2px #333333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: xx-large;
+    font-family: 'Lobster', cursive;
+    color: #717DAB;
+    white-space: nowrap;
+}
+
+.button-links {
+    display: flex;
+    /* align-items: stretch; */
+    margin-left: auto;
+    height: 100%;
+}
+
+/* At a certain point when the title starts to bleed onto */
+/* the button links, it shifts the nav bar to top and bottom */
+@media screen and (max-width: 1500px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .title {
+        position: relative;
+        left: auto;
+        transform: none;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .button-links {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 .mode_select {
@@ -71,6 +118,10 @@ body {
     color: red;
     cursor: pointer;
 }
+/* -------------------------------- */
+/*            NAVBAR End            */
+/* -------------------------------- */
+
 
 .portfolio-overview-div {
     /* border: 2px solid blue; */
@@ -117,6 +168,30 @@ body {
     align-items: center; 
     justify-content: center;
     font-size: x-large;
+    position: relative;
+}
+
+.underline1, .underline2, .underline3, .underline4 {
+    height: 2px;
+    background-color: black;
+    position: absolute;
+    bottom: 0;
+}
+
+.underline1 {
+    width: 63%;
+}
+
+.underline2 {
+    width: 70%;
+}
+
+.underline3 {
+    width: 50%;
+}
+
+.underline4 {
+    width: 27%;
 }
 
 .portfolio-list-div {
@@ -211,7 +286,7 @@ body {
     align-items: center;  
     text-align: center;
     font-size: xx-large;
-    height: 65%;
+    height: 60%;
 }
 
 .text-green {
