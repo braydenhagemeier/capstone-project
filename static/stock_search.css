@@ -2,23 +2,74 @@ body {
     background-image: url("images1.jfif");
 }
 
-.navbar {
-    /* border: 2px solid black; */
+/* .navbar {
+    border: 2px solid black;
     height: 60px;
     display: flex;
     align-items: stretch;
     justify-content: flex-end;
     background-color: #CEE1F2;
     box-shadow: 1px 1px 2px #333333;
+} */
+.navbar {
+    /* border: 2px solid black; */
+    height: 60px;
+    background-color: #CEE1F2;
+    box-shadow: 1px 1px 2px #333333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.search-stock-div {
+.title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: xx-large;
+    font-family: 'Lobster', cursive;
+    color: #717DAB;
+    white-space: nowrap;
+}
+
+.button-links {
+    display: flex;
+    /* align-items: stretch; */
+    margin-left: auto;
+    height: 100%;
+}
+
+/* At a certain point when the title starts to bleed onto */
+/* the button links, it shifts the nav bar to top and bottom */
+@media screen and (max-width: 1500px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .title {
+        position: relative;
+        left: auto;
+        transform: none;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .button-links {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* .search-stock-div {
     border: 2px solid red;
     height: 80px;
     width: 50%;
     margin: 0 auto;
     margin-top: 40px;
-}
+} */
 
 .back-button {
     border: 2px solid blue;
@@ -45,9 +96,13 @@ body {
     max-width: 600px;
     margin: 50px auto;
     text-align: center;
+    background-color: #DFF2F0;
+    padding-bottom: 35px;
+    padding-top: 20px;
+    border-radius: 15px;
 }
 
-.title {
+.title-search {
     font-size: 24px;
     margin-bottom: 20px;
 }
@@ -75,13 +130,16 @@ body {
 
 .stock-info-box {
     background-color: white;
+    margin: 20px auto;
     padding: 20px;
-    margin-top: 20px;
     border-radius: 10px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-    display: inline-block;
-    width: 80%;
+    display: block;
+    width: 75%;
     text-align: center;
+    max-width: 850px; 
+    text-align: center;
+    margin-top: -20px;
 }
 
 .stock-price {
@@ -94,6 +152,7 @@ body {
     max-width: 100%;
     height: auto;
     border-radius: 5px;
+    max-height: 400px;
 }
 
 .error-message {
