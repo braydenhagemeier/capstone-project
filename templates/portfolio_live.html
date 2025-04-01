@@ -85,7 +85,7 @@
                 <th>Purchase Date</th>
                 <th>Sell</th>
             </tr>
-            {% for stock in purchases %}
+            {% for stock in purchases | reverse %}
             <tr>
                 <td>{{ stock.ticker }}</td>
                 <td>{{ stock.quantity }}</td>
