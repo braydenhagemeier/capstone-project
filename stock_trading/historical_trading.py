@@ -4,6 +4,7 @@ import io
 import datetime
 import requests
 import os
+import base64
 
 API_KEY = os.getenv("POLYGON_KEY")
 
@@ -52,8 +53,12 @@ def stock_chart_historical():
         plt.savefig(img, format="png", bbox_inches="tight")
         img.seek(0)
         plt.close()
-
-        return send_file(img, mimetype="image/png")
+        
+        # return send_file(img, mimetype="image/png")
+        
+        # Encode to base64
+        encoded_img = base64.b64encode(img.read()).decode("utf-8")
+        return encoded_img
 
     except Exception as e:
         return f"Error fetching stock data: {str(e)}"

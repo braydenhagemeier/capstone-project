@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Historical Stock Price Viewer</title>
+    <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
+    <link rel="stylesheet" type="text/css" href="../static/portfolio_live.css">
 </head>
-<body>
+<!-- <body>
 
     <div class="container mt-5">
         <h1 class="text-center">Historical Stock Information</h1>
@@ -25,6 +27,101 @@
             {% endif %}
         {% endif %}
 
+    </div>
+
+</body> -->
+<body>
+    <nav class="navbar">
+        <div class="title">
+            <strong>Stock Market Simulation Game</strong>
+          </div>
+        <div class="button-links">
+            <!-- <a href="{{ url_for('reset') }}" class="reset-button"><strong>Reset</strong></a> -->
+            <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
+            <a href="{{ url_for('stock_search_h') }}" class="search-button"><strong>Search Stocks</strong></a>
+            <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
+        </div>
+    </nav>
+
+    <div class="portfolio-overview-div">
+        <div class="portfolio-overview-div-box-1">
+            <div class="top-div-in-portfolio-overview">
+                <strong>Total Invested</strong>
+                <div class="underline1"></div>
+            </div>
+            <div class="bottom-div-in-portfolio-overview">
+                <span>${{ total_invested }}</span>
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-2">
+            <div class="top-div-in-portfolio-overview">
+                <strong>Percent Change</strong>
+                <div class="underline2"></div>
+            </div>
+            <div class="bottom-div-in-portfolio-overview">
+                <span class="{% if percent_change >= 0 %}text-green{% else %}text-red{% endif %}">
+                    {{ percent_change }}%
+                </span>
+                
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-3">
+            <strong>Portfolio Overview</strong>
+        </div>
+
+        <div class="portfolio-overview-div-box-4">
+            <div class="top-div-in-portfolio-overview">
+                <strong>Total Value</strong>
+                <div class="underline3"></div>
+            </div>
+            <div class="bottom-div-in-portfolio-overview">
+                <span>${{ total_value }}</span>
+            </div>
+        </div>
+
+        <div class="portfolio-overview-div-box-5">
+            <div class="top-div-in-portfolio-overview">
+                <strong>Cash</strong>
+                <div class="underline4"></div>
+            </div>
+            <div class="bottom-div-in-portfolio-overview">
+                <span>${{ cash }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="portfolio-list-div">
+        {% if purchases %}
+        <div class="table-wrapper">
+        <table class="portfolio-table">
+            <tr>
+                <th>Ticker</th>
+                <th>Quantity</th>
+                <th>Purchase Price</th>
+                <th>Current Price</th>
+                <th>Purchase Date</th>
+                <th>Sell</th>
+            </tr>
+            {% for stock in purchases | reverse %}
+            <tr>
+                <td>{{ stock.ticker }}</td>
+                <td>{{ stock.quantity }}</td>
+                <td>${{ "%.2f"|format(stock.price_bought) }}</td>
+                <td>${{ "%.2f"|format(stock.live_price) }}</td>
+                <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
+                <td>
+                    <!-- <button onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button> -->
+                </td>
+
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        {% else %}
+        <p class="no-stocks">No stocks purchased yet.</p>
+        {% endif %}
     </div>
 
 </body>

@@ -295,3 +295,17 @@ body {
 .text-red {
     color: red;
 }
+
+.sell-button {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sell-button:hover {
+    background-color: #c0392b;
+}

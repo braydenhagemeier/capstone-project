@@ -38,10 +38,6 @@
                 <div class="underline2"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
-                <!-- <span
-                    style="{% if percent_change >= 0 %}color: green;{% else %}color: red;{% endif %}">
-                    {{ "%.2f"|format(percent_change) }}%
-                </span> -->
                 <span class="{% if percent_change >= 0 %}text-green{% else %}text-red{% endif %}">
                     {{ percent_change }}%
                 </span>
@@ -94,7 +90,7 @@
                 <td>${{ "%.2f"|format(stock.live_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
                 <td>
-                    <button onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button>
+                    <button class="sell-button" onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button>
                 </td>
 
             </tr>

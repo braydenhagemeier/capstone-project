@@ -58,10 +58,14 @@ def portfolio_live():
 
     return render_template('portfolio_live.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change)
 
-
 @app.route('/portfolio_historical')
 def portfolio_historical():
-    return render_template('portfolio_historical.html')
+    purchases = 0
+    cash = 0
+    total_invested = 0
+    total_value = 0
+    percent_change = 0
+    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change)
 
 @app.route('/mode_select')
 def mode_select():
@@ -74,6 +78,14 @@ def stock_search():
     stock_chart_base64 = stock_chart(ticker) if ticker else None
     
     return render_template('stock_search.html', ticker=ticker, stock_price=price, stock_chart_base64=stock_chart_base64)
+
+@app.route('/stock_search_h')
+def stock_search_h():
+    ticker = request.args.get('ticker', "").upper()
+    price = get_stock_price_historical(ticker) if ticker else None
+    stock_chart_base64 = stock_chart_historical() if ticker else None
+        
+    return render_template('stock_search_h.html', ticker=ticker, stock_price=price, stock_chart_base64=stock_chart_base64)
 
 @app.route('/buy_stock', methods=['POST'])
 def buy_stock_route():
