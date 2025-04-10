@@ -1,3 +1,4 @@
+from datetime import datetime
 from flask import Flask, render_template, request, jsonify
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
@@ -97,7 +98,9 @@ def sell_stock_route():
     data = request.get_json()
     ticker = data.get('ticker', "").upper()
     quantity = data.get('quantity')
-    result = sell_stock(ticker, quantity)
+    date_str = data.get("date")
+    date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
+    result = sell_stock(ticker, quantity, date)
     return jsonify(result)
 
 def run_price_updater():

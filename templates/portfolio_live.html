@@ -90,7 +90,7 @@
                 <td>${{ "%.2f"|format(stock.live_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
                 <td>
-                    <button class="sell-button" onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button>
+                    <button onclick="sellStock('{{ stock.ticker }}', {{ stock.quantity }}, '{{ stock.date.isoformat() }}')">Sell</button>
                 </td>
 
             </tr>
@@ -104,7 +104,7 @@
 
 </body>
 <script>
-    function sellStock(ticker, quantity) {
+    function sellStock(ticker, quantity, date) {
     let quantityToSell = prompt(`Enter the number of shares of ${ticker} to sell:`, quantity);
     if (!quantityToSell || isNaN(quantityToSell) || quantityToSell <= 0) {
         alert("Invalid quantity.");
@@ -116,16 +116,16 @@
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ ticker: ticker, quantity: parseInt(quantityToSell) })
+        body: JSON.stringify({
+            ticker: ticker,
+            quantity: parseInt(quantityToSell),
+            date: date
+        })
     })
     .then(response => response.json())
     .then(data => {
-        if (data.error) {
-            alert(data.error);
-        } else {
-            alert(data.success);
-            location.reload();
-        }
+        alert(data.success || data.error);
+        location.reload();
     })
     .catch(error => console.error('Error:', error));
 }

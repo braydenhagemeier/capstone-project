@@ -2,7 +2,6 @@ from stock_trading.live_trading import get_stock_price
 from datetime import datetime
 from pymongo.mongo_client import MongoClient #pip install pymongo
 from pymongo.server_api import ServerApi
-from bson.objectid import ObjectId
 import os
 from flask import session, render_template
 from dotenv import load_dotenv 
@@ -121,7 +120,7 @@ def update_live_stock_price():
             print("Invalid JSON response.")
 
 
-def sell_stock(ticker, quantity):
+def sell_stock(ticker, quantity, date):
     ticker = ticker.upper()
     email = session['email']
     db = client["Capstone-DB"]
@@ -129,51 +128,43 @@ def sell_stock(ticker, quantity):
     user = users_collection.find_one({"email": email})
     if not user:
         return {"error": "User not found"}
+    purchases = user.get("purchases", [])
 
-    #Getting all user holdings of the stock to sell in a list
-    user_purchases = user.get("purchases", [])
-    holdings = []
-    for purchase in user_purchases:
-        if purchase["ticker"] == ticker:
-            holdings.append(purchase)
+    #Using the date to match transaction user clicked sell on
+    matched = None
+    for purchase in purchases:
+        if purchase["ticker"] == ticker and purchase["date"] == date:
+            matched = purchase
+            break
 
-    total_shares_owned = 0
-    for purchase in holdings:
-        total_shares_owned += purchase["quantity"]
-    if total_shares_owned < quantity:
-        return {"error": "Not enough shares to sell"}
+    if not matched:
+        return {"error": "Purchase not found"}
+    if matched["quantity"] < quantity:
+        return {"error": "Not enough shares in this purchase"}
 
     current_price = get_stock_price(ticker)
     sell_value = current_price * quantity
-    total_invested = 0
-    shares_to_sell = quantity
+    invested = quantity * matched["price_bought"]
 
-    updated_purchases = []
-    for purchase in holdings:
-        if shares_to_sell == 0:
-            updated_purchases.append(purchase)
-            continue
+    # Update quantity or remove the purchase if all shares are sold
+    if matched["quantity"] == quantity:
+        purchases.remove(matched)
+    else:
+        matched["quantity"] -= quantity
 
-        if purchase["quantity"] <= shares_to_sell:
-            total_invested += purchase["quantity"] * purchase["price_bought"]
-            shares_to_sell -= purchase["quantity"]
-        else:
-            total_invested += shares_to_sell * purchase["price_bought"]
-            purchase["quantity"] -= shares_to_sell
-            updated_purchases.append(purchase)
-            shares_to_sell = 0
-
-    # Remove stocks that were fully sold from the purchase list
-    user_purchases = [p for p in user_purchases if p not in holdings] + updated_purchases
-
-    new_p_total = user["p_total"] - total_invested
+    #Calculating new total invested
+    new_p_total = user["p_total"] - invested
     if new_p_total < 0:
         new_p_total = 0
 
+    #Updating db
     users_collection.update_one(
         {"email": email},
         {
-            "$set": {"purchases": user_purchases, "p_total": new_p_total},
+            "$set": {
+                "purchases": purchases,
+                "p_total": new_p_total
+            },
             "$inc": {"cash": sell_value}
         }
     )
