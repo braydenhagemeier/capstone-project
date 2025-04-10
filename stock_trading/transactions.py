@@ -8,36 +8,33 @@ from flask import session, render_template
 from dotenv import load_dotenv 
 import requests
 load_dotenv()
-
 uri = os.getenv("MONGO_URI")
 t_uri = os.getenv("TIINGO_API")
 client = MongoClient(uri, server_api=ServerApi('1'))
 
+
 def buy_stock(ticker, quantity):
+    #calculating price
     ticker = ticker.upper()
     price = get_stock_price(ticker)  
     total_cost = price * quantity
-    
+
+    #Connecting to db
     email = session['email']
-    
     db = client["Capstone-DB"]
     users_collection = db["my_collection"]
     user = users_collection.find_one({"email": email})
-    
-    user_id = str(user["_id"])  
-    user_id_object = ObjectId(user_id)
-
-    user = users_collection.find_one({"_id": user_id_object})
-
     if not user:
         return {"error": "User not found"}
 
+    #Checking if user has enough cash to complete transaction
     if user["cash"] < total_cost:
         print(f"Insufficient funds: User has ${user['cash']}, needs ${total_cost}")
         return {"error": "Insufficient funds"}
 
+    #If valid buy adding purchase details to db
     users_collection.update_one(
-        {"_id": ObjectId(user_id)},
+        {"email": email},
         {
             "$push": {
                 "purchases": {
@@ -52,37 +49,27 @@ def buy_stock(ticker, quantity):
             "p_total": total_cost}
         }
     )
-
-    # print(f"Bought {quantity} shares of {ticker} at ${price:.2f}. New cash balance: {user['cash'] - total_cost}")
     return {"success": f"Bought {quantity} shares of {ticker} at ${price:.2f} each."}
 
 
 def reset():
     email = session['email']
-    
     db = client["Capstone-DB"]
     users_collection = db["my_collection"]
     user = users_collection.find_one({"email": email})
-    
-    user_id = str(user["_id"])  
-    user_id_object = ObjectId(user_id)
-
-    user = users_collection.find_one({"_id": user_id_object})
-
     if not user:
         return {"error": "User not found"}
-    
+
+    #Setting user cash back to 10k empty purchases
     users_collection.update_one(
-        {"_id": ObjectId(user_id)},
+        {"email": email},
         {"$set": {"cash": 10000, "p_total": 0, "purchases": []}}
     )
-    
     return render_template("mode_select.html")
 
 
 
 def update_live_stock_price():
-    
     db = client["Capstone-DB"]
     users_collection = db["my_collection"]
 
@@ -99,21 +86,17 @@ def update_live_stock_price():
         for purchase in user.get("purchases", []):
             tickers.add(purchase["ticker"])
 
-    if not tickers:
-        # print("No tickers to update.")
-        return
-
     tickers = list(tickers)
-    batch_size = 100  
+    batch_size = 100
+
+    #Looping through tickers and calling tiingo api to get its live price
     for i in range(0, len(tickers), batch_size):
         batch = tickers[i:i+batch_size]
         tickers_str = ",".join(batch)
         url = f"{BASE_URL}?tickers={tickers_str}&token={t_uri}"
-        
         response = requests.get(url, headers=headers)
-
         if response.status_code != 200:
-            # print(f"Error: {response.status_code}, {response.text}")
+            print(f"Error: {response.status_code}, {response.text}")
             return
         
         try:
@@ -134,8 +117,6 @@ def update_live_stock_price():
                     {"_id": user["_id"]},
                     {"$set": {"purchases": updated_purchases}}
                 )
-            # print(f"Updated live prices for batch: {batch}")
-        
         except requests.exceptions.JSONDecodeError:
             print("Invalid JSON response.")
 
@@ -149,6 +130,7 @@ def sell_stock(ticker, quantity):
     if not user:
         return {"error": "User not found"}
 
+    #Getting all user holdings of the stock to sell in a list
     user_purchases = user.get("purchases", [])
     holdings = []
     for purchase in user_purchases:
