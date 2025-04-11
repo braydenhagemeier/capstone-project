@@ -184,19 +184,18 @@ def next_day():
     hist_date_str = user.get("hist_date")
     hist_date = datetime.strptime(hist_date_str, "%Y-%m-%dT%H:%M:%SZ")
 
-    # Step 3: Advance the date by one calendar day, skipping weekends
+    #Advance the date by one calendar day, skipping weekends
     next_date = hist_date + timedelta(days=1)
     while next_date.weekday() >= 5 or not market_is_open(next_date):  
         next_date += timedelta(days=1)
 
     next_date_str = next_date.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    #Updating date in db to track where user is
     users_collection.update_one(
         {"email": email},
         {"$set": {"hist_date": next_date_str}}
     )
-    # print(next_date_str)
-    
     return render_template("mode_select.html")
 
 def market_is_open(date_obj):
@@ -209,4 +208,5 @@ def market_is_open(date_obj):
             "APCA-API-SECRET-KEY": APIA_SECRET
         }
     )
-    return len(response.json()) > 0  # True if market was open
+    # True if market was open
+    return len(response.json()) > 0

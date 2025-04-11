@@ -13,7 +13,6 @@ load_dotenv()
 uri = os.getenv("MONGO_URI")
 # Create a new client and connect to the server
 client = MongoClient(uri, server_api=ServerApi('1'))
-
 API_KEY = os.getenv("POLYGON_KEY")
 APIA_KEY = os.getenv("ALPACA_KEY")
 APIA_SECRET = os.getenv("ALPACA_SECRET")
@@ -23,6 +22,7 @@ def stock_viewer_historical():
     if not ticker:
         return render_template("portfolio_historical.html", error="Please provide a valid stock ticker.")
 
+    #Displaying graph on search
     try:
         price = get_stock_price_historical(ticker)
         return render_template("portfolio_historical.html", ticker=ticker, stock_price=price)
@@ -51,7 +51,6 @@ def stock_chart_historical():
         # Compute date range
         end_date = clean_date
         start_date = (datetime.datetime.strptime(end_date, "%Y-%m-%d") - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
-
         start_iso = f"{start_date}T00:00:00Z"
         end_iso = f"{end_date}T23:59:59Z"
 
@@ -69,32 +68,30 @@ def stock_chart_historical():
             'adjustment': 'raw'
         }
 
+        #making api call
         response = requests.get(endpoint, headers=headers, params=params)
         data = response.json()
 
+        #Gathering data to graph
         if 'bars' not in data or ticker not in data['bars']:
             return f"Error: No data available for '{ticker}'."
-
         bars = data['bars'][ticker]
         prices = [bar['c'] for bar in bars]
         days = list(range(1, len(prices) + 1))
 
+        #making graph
         plt.style.use("seaborn-darkgrid")
         fig, ax = plt.subplots(figsize=(6, 3.5))
         ax.plot(days, prices, marker='o', linestyle='-', color='#4A90E2', linewidth=2, label=ticker)
         ax.set_xticks([])
-
         plt.xlabel("Past 30 Days")
         plt.ylabel("Closing Price (USD)")
         plt.title(f"{ticker} Stock Price Last 30 days")
         plt.grid()
-
         img = io.BytesIO()
         plt.savefig(img, format="png", bbox_inches="tight")
         img.seek(0)
         plt.close()
-        
-        # return send_file(img, mimetype="image/png")
         
         # Encode to base64
         encoded_img = base64.b64encode(img.read()).decode("utf-8")
@@ -118,9 +115,6 @@ def get_stock_price_historical(ticker):
     start_date = date
     end_date = date.replace("00:00:00Z", "23:59:59Z")
 
-    # print(start_date)
-    # print(end_date)
-
     # Alpaca API setup
     headers = {
         'APCA-API-KEY-ID': APIA_KEY,
@@ -138,9 +132,9 @@ def get_stock_price_historical(ticker):
     endpoint = "https://data.alpaca.markets/v2/stocks/bars"
     response = requests.get(endpoint, headers=headers, params=params)
 
+    #Returning price for the correct date
     if response.status_code == 200:
         data = response.json()
-        # print(data)
         if data and 'bars' in data and ticker in data['bars'] and data['bars'][ticker]:
             close_price = data['bars'][ticker][0]['c']
             return close_price
