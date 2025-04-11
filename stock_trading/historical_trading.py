@@ -1,12 +1,22 @@
-from flask import request, send_file, render_template
+from flask import request, send_file, render_template, session
 import matplotlib.pyplot as plt
 import io
 import datetime
 import requests
 import os
 import base64
+from dotenv import load_dotenv 
+from pymongo.mongo_client import MongoClient #pip install pymongo
+from pymongo.server_api import ServerApi
+
+load_dotenv()
+uri = os.getenv("MONGO_URI")
+# Create a new client and connect to the server
+client = MongoClient(uri, server_api=ServerApi('1'))
 
 API_KEY = os.getenv("POLYGON_KEY")
+APIA_KEY = os.getenv("ALPACA_KEY")
+APIA_SECRET = os.getenv("ALPACA_SECRET")
 
 def stock_viewer_historical():
     ticker = request.args.get("ticker", "").upper()
@@ -25,26 +35,56 @@ def stock_chart_historical():
     if not ticker:
         return "Please provide a stock ticker."
 
-    try:
-        start_date = "2024-01-01"  # Fixed start date (Jan 1, 2024)
-        end_date = (datetime.datetime.strptime(start_date, "%Y-%m-%d") + datetime.timedelta(days=30)).strftime(
-            "%Y-%m-%d")
-        BASE_URL = f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/{start_date}/{end_date}?adjusted=true&apiKey={API_KEY}"
-        response = requests.get(BASE_URL)
+    try:       
+        # Connect to DB
+        email = session['email']
+        db = client["Capstone-DB"]
+        users_collection = db["my_collection"]
+        user = users_collection.find_one({"email": email})
+        if not user:
+            return {"error": "User not found"}
+
+        # Extract and clean date
+        iso_date = user.get("hist_date", "")
+        clean_date = iso_date.split("T")[0] if "T" in iso_date else iso_date
+
+        # Compute date range
+        end_date = clean_date
+        start_date = (datetime.datetime.strptime(end_date, "%Y-%m-%d") - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+
+        start_iso = f"{start_date}T00:00:00Z"
+        end_iso = f"{end_date}T23:59:59Z"
+
+        # Alpaca API setup
+        headers = {
+            'APCA-API-KEY-ID': APIA_KEY,
+            'APCA-API-SECRET-KEY': APIA_SECRET
+        }
+        endpoint = "https://data.alpaca.markets/v2/stocks/bars"
+        params = {
+            'symbols': ticker,
+            'start': start_iso,
+            'end': end_iso,
+            'timeframe': '1Day',
+            'adjustment': 'raw'
+        }
+
+        response = requests.get(endpoint, headers=headers, params=params)
         data = response.json()
 
-        if "results" not in data or not data["results"]:
+        if 'bars' not in data or ticker not in data['bars']:
             return f"Error: No data available for '{ticker}'."
 
-        results = data["results"]
-        prices = [item["c"] for item in results]
+        bars = data['bars'][ticker]
+        prices = [bar['c'] for bar in bars]
         days = list(range(1, len(prices) + 1))
 
         plt.style.use("seaborn-darkgrid")
         fig, ax = plt.subplots(figsize=(6, 3.5))
         ax.plot(days, prices, marker='o', linestyle='-', color='#4A90E2', linewidth=2, label=ticker)
+        ax.set_xticks([])
 
-        plt.xlabel("Days")
+        plt.xlabel("Past 30 Days")
         plt.ylabel("Closing Price (USD)")
         plt.title(f"{ticker} Stock Price Last 30 days")
         plt.grid()
@@ -63,17 +103,48 @@ def stock_chart_historical():
     except Exception as e:
         return f"Error fetching stock data: {str(e)}"
 
-
 def get_stock_price_historical(ticker):
-    start_date = "2024-01-01"
-    end_date = (datetime.datetime.strptime(start_date, "%Y-%m-%d") + datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+    # Connect to DB
+    email = session['email']
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
 
-    BASE_URL = f"https://api.polygon.io/v2/aggs/ticker/{ticker}/range/1/day/{start_date}/{end_date}?adjusted=true&apiKey={API_KEY}"
-    response = requests.get(BASE_URL)
-    data = response.json()
+    date = user.get("hist_date", "")
 
-    if "results" not in data or not data["results"]:
+    # Just update the time part to end of the day
+    start_date = date
+    end_date = date.replace("00:00:00Z", "23:59:59Z")
+
+    # print(start_date)
+    # print(end_date)
+
+    # Alpaca API setup
+    headers = {
+        'APCA-API-KEY-ID': APIA_KEY,
+        'APCA-API-SECRET-KEY': APIA_SECRET
+    }
+
+    params = {
+        'symbols': ticker,
+        'start': start_date,
+        'end': end_date,
+        'timeframe': '1Day',
+        'adjustment': 'raw'
+    }
+
+    endpoint = "https://data.alpaca.markets/v2/stocks/bars"
+    response = requests.get(endpoint, headers=headers, params=params)
+
+    if response.status_code == 200:
+        data = response.json()
+        # print(data)
+        if data and 'bars' in data and ticker in data['bars'] and data['bars'][ticker]:
+            close_price = data['bars'][ticker][0]['c']
+            return close_price
+        else:
+            return None
+    else:
         return None
-    results = data["results"]
-    current_price = results[-1]["c"] if results else None
-    return current_price

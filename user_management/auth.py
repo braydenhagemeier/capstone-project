@@ -38,7 +38,9 @@ def user_sign_up():
         "password": hashed_password.decode("utf-8"),
         "cash": 10000,
         "p_total": 0,
-        "purchases": []    
+        "hist_date": '2022-01-03T00:00:00Z',
+        "purchases": [],
+        "purchases_historical":[]  
     }
     collection.insert_one(user_data)
     return render_template("mode_select.html")

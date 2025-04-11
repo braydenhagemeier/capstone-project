@@ -1,5 +1,5 @@
 from stock_trading.live_trading import get_stock_price
-from datetime import datetime
+from datetime import datetime, timedelta
 from pymongo.mongo_client import MongoClient #pip install pymongo
 from pymongo.server_api import ServerApi
 import os
@@ -9,6 +9,8 @@ import requests
 load_dotenv()
 uri = os.getenv("MONGO_URI")
 t_uri = os.getenv("TIINGO_API")
+APIA_KEY = os.getenv("ALPACA_KEY")
+APIA_SECRET = os.getenv("ALPACA_SECRET")
 client = MongoClient(uri, server_api=ServerApi('1'))
 
 
@@ -169,3 +171,42 @@ def sell_stock(ticker, quantity, date):
         }
     )
     return {"success": f"Sold {quantity} shares of {ticker} at ${current_price:.2f} each."}
+
+
+def next_day():
+    email = session['email']
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
+    
+    hist_date_str = user.get("hist_date")
+    hist_date = datetime.strptime(hist_date_str, "%Y-%m-%dT%H:%M:%SZ")
+
+    # Step 3: Advance the date by one calendar day, skipping weekends
+    next_date = hist_date + timedelta(days=1)
+    while next_date.weekday() >= 5 or not market_is_open(next_date):  
+        next_date += timedelta(days=1)
+
+    next_date_str = next_date.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    users_collection.update_one(
+        {"email": email},
+        {"$set": {"hist_date": next_date_str}}
+    )
+    # print(next_date_str)
+    
+    return render_template("mode_select.html")
+
+def market_is_open(date_obj):
+    date_str = date_obj.strftime("%Y-%m-%d")
+    response = requests.get(
+        "https://paper-api.alpaca.markets/v2/calendar",
+        params={"start": date_str, "end": date_str},
+        headers={
+            "APCA-API-KEY-ID": APIA_KEY,
+            "APCA-API-SECRET-KEY": APIA_SECRET
+        }
+    )
+    return len(response.json()) > 0  # True if market was open
