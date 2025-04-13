@@ -54,6 +54,11 @@ def portfolio_live():
     if total_invested > 0:
         percent_change = round(((current_portfolio_value - total_invested) / total_invested) * 100, 2)
     total_value = round(current_portfolio_value + cash, 2)
+
+    #formatting so they have 2 decimal places for cents
+    cash = "{:.2f}".format(round(cash, 2))
+    total_invested = "{:.2f}".format(round(total_invested, 2))
+    total_value = "{:.2f}".format(round(total_value, 2))
     return render_template('portfolio_live.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change)
 
 @app.route('/portfolio_historical')
@@ -115,6 +120,36 @@ def sell_stock_route():
     date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
     result = sell_stock(ticker, quantity, date)
     return jsonify(result)
+
+@app.route('/leaderboard')
+def leaderboard():
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+
+    # Fetch all users and sort by total_value descending
+    users = users_collection.find({}, {"email": 1, "cash": 1, "p_total": 1})
+    leaderboard_data = []
+
+    for user in users:
+        cash = user.get("cash", 0)
+        invested = user.get("p_total", 0)
+        total_value = cash + invested
+        leaderboard_data.append({
+            "email": user["email"],
+            "cash": "{:.2f}".format(cash),
+            "invested": "{:.2f}".format(invested),
+            "total_value": total_value
+        })
+
+    #Sort by total value
+    leaderboard_data.sort(key=lambda x: x["total_value"], reverse=True)
+
+    #Format after sorting
+    for entry in leaderboard_data:
+        entry["total_value"] = "{:.2f}".format(entry["total_value"])
+
+    return render_template("leaderboard.html", leaderboard=leaderboard_data)
+
 
 def run_price_updater():
     while True:
