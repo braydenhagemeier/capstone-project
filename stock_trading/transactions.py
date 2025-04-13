@@ -181,10 +181,16 @@ def next_day():
     if not user:
         return {"error": "User not found"}
     
+    # Increment the 'day' field by 1
+    users_collection.update_one(
+        {"email": email},
+        {"$inc": {"day": 1}}
+    )
+    
     hist_date_str = user.get("hist_date")
     hist_date = datetime.strptime(hist_date_str, "%Y-%m-%dT%H:%M:%SZ")
 
-    # Step 3: Advance the date by one calendar day, skipping weekends
+    # Advance the date by one calendar day, skipping weekends
     next_date = hist_date + timedelta(days=1)
     while next_date.weekday() >= 5 or not market_is_open(next_date):  
         next_date += timedelta(days=1)

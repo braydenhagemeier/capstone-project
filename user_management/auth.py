@@ -39,6 +39,7 @@ def user_sign_up():
         "cash": 10000,
         "p_total": 0,
         "hist_date": '2022-01-03T00:00:00Z',
+        "day": 1,
         "purchases": [],
         "purchases_historical":[]  
     }

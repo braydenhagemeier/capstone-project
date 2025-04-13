@@ -58,12 +58,24 @@ def portfolio_live():
 
 @app.route('/portfolio_historical')
 def portfolio_historical():
+    email = session.get('email')
+    if not email:
+        return render_template('index.html', error_message="Please log in first.")
+
+    #Getting user data from db for that email
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return render_template('index.html', error_message="User not found.")
+    
     purchases = 0
     cash = 0
     total_invested = 0
     total_value = 0
     percent_change = 0
-    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change)
+    day = user.get("day", 0)
+    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
 @app.route('/mode_select')
 def mode_select():
