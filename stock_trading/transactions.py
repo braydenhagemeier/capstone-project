@@ -197,12 +197,11 @@ def next_day():
 
     next_date_str = next_date.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    #Updating date in db to track where user is
     users_collection.update_one(
         {"email": email},
         {"$set": {"hist_date": next_date_str}}
     )
-    # print(next_date_str)
-    
     return render_template("mode_select.html")
 
 def market_is_open(date_obj):
@@ -215,4 +214,5 @@ def market_is_open(date_obj):
             "APCA-API-SECRET-KEY": APIA_SECRET
         }
     )
-    return len(response.json()) > 0  # True if market was open
+    # True if market was open
+    return len(response.json()) > 0
