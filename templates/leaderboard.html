@@ -26,18 +26,18 @@
                     <th>Rank</th>
                     <th>User</th>
                     <th>Cash</th>
-                    <th>Total Invested</th>
+                    <th>Live Stock Value</th>
                     <th>Total Portfolio Value</th>
                 </tr>
-                {% for user in leaderboard %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ user.email }}</td>
-                    <td>${{ user.cash }}</td>
-                    <td>${{ user.invested }}</td>
-                    <td>${{ user.total_value }}</td>
-                </tr>
-                {% endfor %}
+            {% for user in leaderboard %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ user.email }}</td>
+                <td>${{ user.cash }}</td>
+                <td>${{ user.live_value }}</td>
+                <td>${{ user.total_value }}</td>
+            </tr>
+            {% endfor %}
             </table>
         </div>
     </div>

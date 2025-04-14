@@ -126,29 +126,38 @@ def leaderboard():
     db = client["Capstone-DB"]
     users_collection = db["my_collection"]
 
-    # Fetch all users and sort by total_value descending
-    users = users_collection.find({}, {"email": 1, "cash": 1, "p_total": 1})
+    users = users_collection.find({}, {"email": 1, "cash": 1, "purchases": 1})
     leaderboard_data = []
 
     for user in users:
-        cash = user.get("cash", 0)
-        invested = user.get("p_total", 0)
-        total_value = cash + invested
+        email = user.get("email", "Unknown")
+        cash = round(user.get("cash", 0), 2)
+        purchases = user.get("purchases", [])
+
+        live_value = 0
+        for p in purchases:
+            quantity = p.get("quantity", 0)
+            live_price = p.get("live_price", 0)
+            live_value += quantity * live_price
+
+        total_value = round(cash + live_value, 2)
+
         leaderboard_data.append({
-            "email": user["email"],
-            "cash": "{:.2f}".format(cash),
-            "invested": "{:.2f}".format(invested),
-            "total_value": total_value
+            "email": email,
+            "cash": f"{cash:.2f}",
+            "live_value": f"{live_value:.2f}",
+            "total_value": total_value  # kept unformatted for sorting
         })
 
-    #Sort by total value
+    # Sort by live total value descending
     leaderboard_data.sort(key=lambda x: x["total_value"], reverse=True)
 
-    #Format after sorting
+    # Format total_value for display
     for entry in leaderboard_data:
-        entry["total_value"] = "{:.2f}".format(entry["total_value"])
+        entry["total_value"] = f"{entry['total_value']:.2f}"
 
     return render_template("leaderboard.html", leaderboard=leaderboard_data)
+
 
 
 def run_price_updater():
