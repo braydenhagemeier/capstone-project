@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, jsonify
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
 from user_management.auth import user_sign_up, user_log_in, client
-from stock_trading.transactions import buy_stock, reset, update_live_stock_price, sell_stock, next_day
+from stock_trading.transactions import buy_stock, reset, update_live_stock_price, sell_stock, next_day, buy_stock_h
 from flask import session
 import threading
 import time
@@ -47,9 +47,11 @@ def portfolio_live():
     purchases = user.get("purchases", [])
     cash = round(user.get("cash", 0), 2)
     total_invested = round(user.get("p_total", 0), 2)
+    
     current_portfolio_value = 0
     for stock in purchases:
         current_portfolio_value += stock["live_price"] * stock["quantity"]
+        
     percent_change = 0
     if total_invested > 0:
         percent_change = round(((current_portfolio_value - total_invested) / total_invested) * 100, 2)
@@ -74,11 +76,25 @@ def portfolio_historical():
     if not user:
         return render_template('index.html', error_message="User not found.")
     
-    purchases = 0
-    cash = 0
-    total_invested = 0
-    total_value = 0
+    #Historical purchases
+    purchases = user.get("purchases_h", [])
+    cash = round(user.get("cash_h", 0), 2)
+    total_invested = round(user.get("p_total_h", 0), 2)
+    
+    current_portfolio_value = 0
+    for stock in purchases:
+        current_portfolio_value += stock["current_price"] * stock["quantity"]
+
     percent_change = 0
+    if total_invested > 0:
+        percent_change = round(((current_portfolio_value - total_invested) / total_invested) * 100, 2)
+
+    total_value = round(current_portfolio_value + cash, 2)
+
+    #Format for display (2 decimal places)
+    cash = "{:.2f}".format(cash)
+    total_invested = "{:.2f}".format(total_invested)
+    total_value = "{:.2f}".format(total_value)
     day = user.get("day", 0)
     return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
@@ -109,6 +125,13 @@ def buy_stock_route():
     quantity = request.form.get('quantity', type=int)
     result = buy_stock(ticker, quantity)
     return render_template('stock_search.html', ticker=ticker, message=result.get("success", result.get("error")), purchase_success=True)
+
+@app.route('/buy_stock_h', methods=['POST'])
+def buy_stock_route_h():
+    ticker = request.form.get('ticker', "").upper()
+    quantity = request.form.get('quantity', type=int)
+    result = buy_stock_h(ticker, quantity)
+    return render_template('stock_search_h.html', ticker=ticker, message=result.get("success", result.get("error")), purchase_success=True)
 
 @app.route('/sell_stock', methods=['POST'])
 def sell_stock_route():

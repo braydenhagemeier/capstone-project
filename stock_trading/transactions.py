@@ -1,4 +1,5 @@
 from stock_trading.live_trading import get_stock_price
+from stock_trading.historical_trading import get_stock_price_historical
 from datetime import datetime, timedelta
 from pymongo.mongo_client import MongoClient #pip install pymongo
 from pymongo.server_api import ServerApi
@@ -30,7 +31,6 @@ def buy_stock(ticker, quantity):
 
     #Checking if user has enough cash to complete transaction
     if user["cash"] < total_cost:
-        print(f"Insufficient funds: User has ${user['cash']}, needs ${total_cost}")
         return {"error": "Insufficient funds"}
 
     #If valid buy adding purchase details to db
@@ -202,6 +202,55 @@ def next_day():
         {"email": email},
         {"$set": {"hist_date": next_date_str}}
     )
+    
+    # === Update purchases_h with new historical prices ===
+    purchases_h = user.get("purchases_h", [])
+    tickers = list({purchase["ticker"] for purchase in purchases_h})
+    if not tickers:
+        return render_template("mode_select.html")
+
+    # Format date for Alpaca
+    start_date = next_date_str
+    end_date = next_date_str.replace("00:00:00Z", "23:59:59Z")
+
+    headers = {
+        'APCA-API-KEY-ID': APIA_KEY,
+        'APCA-API-SECRET-KEY': APIA_SECRET
+    }
+    params = {
+        'symbols': ",".join(tickers),
+        'start': start_date,
+        'end': end_date,
+        'timeframe': '1Day',
+        'adjustment': 'raw'
+    }
+
+    response = requests.get("https://data.alpaca.markets/v2/stocks/bars", headers=headers, params=params)
+    if response.status_code != 200:
+        return render_template("mode_select.html")
+
+    try:
+        data = response.json()
+        price_map = {
+            symbol: bars[0]['c'] for symbol, bars in data.get("bars", {}).items() if bars
+        }
+
+        # Update current_price in purchases_h
+        updated_purchases = []
+        for purchase in purchases_h:
+            ticker = purchase["ticker"]
+            if ticker in price_map:
+                purchase["current_price"] = price_map[ticker]
+            updated_purchases.append(purchase)
+
+        users_collection.update_one(
+            {"email": email},
+            {"$set": {"purchases_h": updated_purchases}}
+        )
+
+    except requests.exceptions.JSONDecodeError:
+        pass    
+    
     return render_template("mode_select.html")
 
 def market_is_open(date_obj):
@@ -216,3 +265,43 @@ def market_is_open(date_obj):
     )
     # True if market was open
     return len(response.json()) > 0
+
+def buy_stock_h(ticker, quantity):
+    #Calculating price
+    ticker = ticker.upper()
+    price = get_stock_price_historical(ticker)
+    total_cost = price * quantity
+    
+    #Connecting to DB
+    email = session['email']
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
+    
+    #Checking for sufficient funds
+    if user["cash_h"] < total_cost:
+        return {"error": "Insufficient funds"}
+    
+    #If valid, update DB under purchases_historical
+    users_collection.update_one(
+        {"email": email},
+        {
+            "$push": {
+                "purchases_h": {
+                    "ticker": ticker,
+                    "quantity": quantity,
+                    "price_bought": price,
+                    "current_price": price,
+                    "date": datetime.utcnow()
+                }
+            },
+            "$inc": {
+                "cash_h": -total_cost,
+                "p_total_h": total_cost
+            }
+        }
+    )
+
+    return {"success": f"(Historical) Bought {quantity} shares of {ticker} at ${price:.2f} each."}

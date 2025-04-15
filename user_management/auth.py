@@ -31,17 +31,19 @@ def user_sign_up():
         error_message = "Email already registered. Please log in."
         return render_template("register.html", error_message=error_message)
 
-    #Creating new account with user email/password blank portfolio
+    #Creating new account blank portfolio
     hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
     user_data = {
         "email": email,
         "password": hashed_password.decode("utf-8"),
         "cash": 10000,
+        "cash_h": 10000,
         "p_total": 0,
+        "p_total_h": 0,
         "hist_date": '2022-01-03T00:00:00Z',
         "day": 1,
         "purchases": [],
-        "purchases_historical":[]  
+        "purchases_h":[]  
     }
     collection.insert_one(user_data)
     return render_template("mode_select.html")

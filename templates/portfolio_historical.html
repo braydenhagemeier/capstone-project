@@ -113,7 +113,7 @@
                 <td>{{ stock.ticker }}</td>
                 <td>{{ stock.quantity }}</td>
                 <td>${{ "%.2f"|format(stock.price_bought) }}</td>
-                <td>${{ "%.2f"|format(stock.live_price) }}</td>
+                <td>${{ "%.2f"|format(stock.current_price) }}</td>
                 <td>{{ stock.date.strftime('%m/%d/%Y').lstrip("0") }}</td>
                 <td>
                     <!-- <button onclick="sellStock('{{ stock.ticker }}', '{{ stock.quantity }}')">Sell</button> -->
