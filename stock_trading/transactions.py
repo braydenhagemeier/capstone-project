@@ -321,3 +321,54 @@ def buy_stock_h(ticker, quantity):
     )
 
     return {"success": f"(Historical) Bought {quantity} shares of {ticker} at ${price:.2f} each."}
+
+def sell_stock_h(ticker, quantity, date):
+    ticker = ticker.upper()
+    email = session['email']
+    db = client["Capstone-DB"]
+    users_collection = db["my_collection"]
+    user = users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
+    purchases = user.get("purchases_h", [])
+
+    #Using the date to match transaction user clicked sell on
+    matched = None
+    current_price = 0
+    for purchase in purchases:
+        if purchase["ticker"] == ticker and purchase["date"] == date:
+            matched = purchase
+            current_price = purchase["current_price"]
+            break
+
+    if not matched:
+        return {"error": "Purchase not found"}
+    if matched["quantity"] < quantity:
+        return {"error": "Not enough shares in this purchase"}
+
+    sell_value = current_price * quantity
+    invested = quantity * matched["price_bought"]
+
+    # Update quantity or remove the purchase if all shares are sold
+    if matched["quantity"] == quantity:
+        purchases.remove(matched)
+    else:
+        matched["quantity"] -= quantity
+
+    #Calculating new total invested
+    new_p_total = user["p_total_h"] - invested
+    if new_p_total < 0:
+        new_p_total = 0
+
+    #Updating db
+    users_collection.update_one(
+        {"email": email},
+        {
+            "$set": {
+                "purchases_h": purchases,
+                "p_total_h": new_p_total
+            },
+            "$inc": {"cash_h": sell_value}
+        }
+    )
+    return {"success": f"Sold {quantity} shares of {ticker} at ${current_price:.2f} each."}

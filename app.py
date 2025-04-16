@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, jsonify
 from stock_trading.live_trading import stock_viewer, stock_chart, get_stock_price
 from stock_trading.historical_trading import stock_viewer_historical, stock_chart_historical, get_stock_price_historical
 from user_management.auth import user_sign_up, user_log_in, client
-from stock_trading.transactions import buy_stock, reset, update_live_stock_price, sell_stock, next_day, buy_stock_h
+from stock_trading.transactions import buy_stock, reset, update_live_stock_price, sell_stock, next_day, buy_stock_h, sell_stock_h
 from flask import session
 import threading
 import time
@@ -142,6 +142,17 @@ def sell_stock_route():
     date_str = data.get("date")
     date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
     result = sell_stock(ticker, quantity, date)
+    return jsonify(result)
+
+@app.route('/sell_stock_h', methods=['POST'])
+def sell_stock_route_h():
+    #Getting ticker and quantity and passing to sell stock
+    data = request.get_json()
+    ticker = data.get('ticker', "").upper()
+    quantity = data.get('quantity')
+    date_str = data.get("date")
+    date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
+    result = sell_stock_h(ticker, quantity, date)
     return jsonify(result)
 
 @app.route('/leaderboard')
