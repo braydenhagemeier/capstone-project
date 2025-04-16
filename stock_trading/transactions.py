@@ -249,9 +249,25 @@ def next_day():
         )
 
     except requests.exceptions.JSONDecodeError:
-        pass    
-    
-    return render_template("mode_select.html")
+        pass
+
+    #Calculating stats to pass to portfolio historical so stats update on next day
+    purchases = user.get("purchases_h", [])
+    cash = round(user.get("cash_h", 0), 2)
+    total_invested = round(user.get("p_total_h", 0), 2)
+    current_portfolio_value = 0
+    for stock in purchases:
+        current_portfolio_value += stock["current_price"] * stock["quantity"]
+    percent_change = 0
+    if total_invested > 0:
+        percent_change = round(((current_portfolio_value - total_invested) / total_invested) * 100, 2)
+    total_value = round(current_portfolio_value + cash, 2)
+    cash = "{:.2f}".format(cash)
+    total_invested = "{:.2f}".format(total_invested)
+    total_value = "{:.2f}".format(total_value)
+    day = user.get("day", 0)
+
+    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
 def market_is_open(date_obj):
     date_str = date_obj.strftime("%Y-%m-%d")
