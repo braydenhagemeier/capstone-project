@@ -250,6 +250,9 @@ def next_day():
 
     except requests.exceptions.JSONDecodeError:
         pass
+    
+    #Update users info after the day
+    user = users_collection.find_one({"email": email})
 
     #Calculating stats to pass to portfolio historical so stats update on next day
     purchases = user.get("purchases_h", [])
@@ -267,8 +270,8 @@ def next_day():
     total_value = "{:.2f}".format(total_value)
     day = user.get("day", 0)
 
-    return render_template("mode_select.html")
-    # return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
+    # return render_template("mode_select.html")
+    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
 def market_is_open(date_obj):
     date_str = date_obj.strftime("%Y-%m-%d")
