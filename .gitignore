@@ -3,3 +3,4 @@
 venv
 __pycache__/
 stock_trading/__pycache__/
+.DS_Store
