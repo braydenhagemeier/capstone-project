@@ -6,45 +6,29 @@
     <title>Historical Stock Price Viewer</title>
     <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_live.css">
+    <link rel="stylesheet" type="text/css" href="../static/portfolio_historical.css">
 </head>
-<!-- <body>
-
-    <div class="container mt-5">
-        <h1 class="text-center">Historical Stock Information</h1>
-        <form action="/portfolio_historical" method="get" class="text-center mb-4">
-            <input type="text" name="ticker" placeholder="Enter Stock Ticker" required>
-            <button type="submit" class="btn btn-primary">Get Stock Info</button>
-        </form>
-
-        {% if ticker %}
-            {% if stock_price %}
-                <p class="text-center">Current Price: ${{ stock_price }}</p>
-                <div class="text-center">
-                    <img src="{{ url_for('stock_chart_historical') }}?ticker={{ ticker }}" alt="Stock Chart" class="img-fluid">
-                </div>
-            {% else %}
-                <p class="text-center">Could not fetch stock price. Please enter a valid ticker symbol.</p>
-            {% endif %}
-        {% endif %}
-
-    </div>
-
-</body> -->
 <body>
     <nav class="navbar">
         <div class="title">
             <strong>Stock Market Simulation Game</strong>
           </div>
         <div class="button-links">
-            <a href="{{ url_for('next_day') }}" class="reset-button"><strong>Next Day</strong></a>
+            <!-- <a href="{{ url_for('next_day') }}" class="reset-button"><strong>Next Day</strong></a> -->
             <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
             <a href="{{ url_for('stock_search_h') }}" class="search-button"><strong>Search Stocks</strong></a>
             <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
         </div>
     </nav>
 
-    <div style="text-align: center; font-weight: bold;">
+    <!-- <div style="text-align: center; font-weight: bold;">
         Day {{ day }}
+    </div> -->
+    <div class="day-container">
+        <a href="{{ url_for('next_day') }}" class="next-day-button">
+            Next Day ➤
+        </a>
+        <span class="day-label">Day {{ day }}</span>
     </div>
 
     <div class="portfolio-overview-div">

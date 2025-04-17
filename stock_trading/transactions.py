@@ -203,13 +203,13 @@ def next_day():
         {"$set": {"hist_date": next_date_str}}
     )
     
-    # === Update purchases_h with new historical prices ===
+    #Update purchases_h with new historical prices
     purchases_h = user.get("purchases_h", [])
     tickers = list({purchase["ticker"] for purchase in purchases_h})
     if not tickers:
         return render_template("mode_select.html")
 
-    # Format date for Alpaca
+    #Format date for Alpaca
     start_date = next_date_str
     end_date = next_date_str.replace("00:00:00Z", "23:59:59Z")
 
@@ -235,7 +235,7 @@ def next_day():
             symbol: bars[0]['c'] for symbol, bars in data.get("bars", {}).items() if bars
         }
 
-        # Update current_price in purchases_h
+        #Update current_price in purchases_h
         updated_purchases = []
         for purchase in purchases_h:
             ticker = purchase["ticker"]
@@ -267,7 +267,8 @@ def next_day():
     total_value = "{:.2f}".format(total_value)
     day = user.get("day", 0)
 
-    return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
+    return render_template("mode_select.html")
+    # return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
 def market_is_open(date_obj):
     date_str = date_obj.strftime("%Y-%m-%d")
