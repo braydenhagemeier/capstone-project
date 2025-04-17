@@ -7,6 +7,7 @@
     <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_live.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_historical.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -14,16 +15,14 @@
             <strong>Stock Market Simulation Game</strong>
           </div>
         <div class="button-links">
-            <!-- <a href="{{ url_for('next_day') }}" class="reset-button"><strong>Next Day</strong></a> -->
             <a href="{{ url_for('mode_select') }}" class="mode_select"><strong>Mode Select</strong></a>
             <a href="{{ url_for('stock_search_h') }}" class="search-button"><strong>Search Stocks</strong></a>
             <a href="{{ url_for('home') }}" class="log-out-button"><strong>Sign Out</strong></a>
         </div>
     </nav>
 
-    <!-- <div style="text-align: center; font-weight: bold;">
-        Day {{ day }}
-    </div> -->
+    <h2 class="historical-mode-title">Historical Mode</h2>
+
     <div class="day-container">
         <a href="{{ url_for('next_day') }}" class="next-day-button">
             Next Day ➤

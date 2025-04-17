@@ -236,3 +236,14 @@ body {
 .sell-button:hover {
     background-color: #c0392b;
 }
+
+.live-mode-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    color: #717DAB;
+    margin-top: 20px;
+    margin-bottom: -20px;
+    text-decoration: underline;
+}
