@@ -142,6 +142,7 @@ def sell_stock_route():
     date_str = data.get("date")
     date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
     result = sell_stock(ticker, quantity, date)
+    #chatgpt - said to use jsonify after render_template wasn't working for sell function
     return jsonify(result)
 
 @app.route('/sell_stock_h', methods=['POST'])
@@ -153,13 +154,13 @@ def sell_stock_route_h():
     date_str = data.get("date")
     date = datetime.strptime(date_str, "%Y-%m-%dT%H:%M:%S.%f")
     result = sell_stock_h(ticker, quantity, date)
+    # chatgpt - said to use jsonify after render_template wasn't working for sell function
     return jsonify(result)
 
 @app.route('/leaderboard')
 def leaderboard():
     db = client["Capstone-DB"]
     users_collection = db["my_collection"]
-
     users = users_collection.find({}, {"email": 1, "cash": 1, "purchases": 1})
     leaderboard_data = []
 
@@ -167,7 +168,6 @@ def leaderboard():
         email = user.get("email", "Unknown")
         cash = round(user.get("cash", 0), 2)
         purchases = user.get("purchases", [])
-
         live_value = 0
         for p in purchases:
             quantity = p.get("quantity", 0)
@@ -183,7 +183,7 @@ def leaderboard():
             "total_value": total_value  # kept unformatted for sorting
         })
 
-    # Sort by live total value descending
+    #Chatgpt - sort list of users by live total value descending
     leaderboard_data.sort(key=lambda x: x["total_value"], reverse=True)
 
     # Format total_value for display
