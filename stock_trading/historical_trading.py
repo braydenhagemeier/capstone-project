@@ -50,6 +50,7 @@ def stock_chart_historical():
 
         # Compute date range
         end_date = clean_date
+        # ChatGPT - gets last 30 days
         start_date = (datetime.datetime.strptime(end_date, "%Y-%m-%d") - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
         start_iso = f"{start_date}T00:00:00Z"
         end_iso = f"{end_date}T23:59:59Z"
@@ -72,7 +73,7 @@ def stock_chart_historical():
         response = requests.get(endpoint, headers=headers, params=params)
         data = response.json()
 
-        #Gathering data to graph
+        # ChatGPT - Gathering data to graph
         if 'bars' not in data or ticker not in data['bars']:
             return f"Error: No data available for '{ticker}'."
         bars = data['bars'][ticker]
@@ -132,7 +133,7 @@ def get_stock_price_historical(ticker):
     endpoint = "https://data.alpaca.markets/v2/stocks/bars"
     response = requests.get(endpoint, headers=headers, params=params)
 
-    #Returning price for the correct date
+    # ChatGPT - Returning price for the correct date
     if response.status_code == 200:
         data = response.json()
         if data and 'bars' in data and ticker in data['bars'] and data['bars'][ticker]:

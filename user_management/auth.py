@@ -31,8 +31,9 @@ def user_sign_up():
         error_message = "Email already registered. Please log in."
         return render_template("register.html", error_message=error_message)
 
-    #Creating new account blank portfolio
+    # ChatGPT - Hashed password
     hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+    # Creating new account blank portfolio
     user_data = {
         "email": email,
         "password": hashed_password.decode("utf-8"),
@@ -63,7 +64,7 @@ def user_log_in():
         error_message = "Email not found. Please register first."
         return render_template("index.html", error_message=error_message)
 
-    #Checking if password matches whats stored in db
+    # ChatGPT - Checking if password matches whats stored in db
     stored_hashed_password = user.get("password", "")
     if bcrypt.checkpw(password.encode("utf-8"), stored_hashed_password.encode("utf-8")):
         return render_template("mode_select.html")  

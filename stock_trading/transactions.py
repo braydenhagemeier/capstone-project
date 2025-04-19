@@ -90,7 +90,7 @@ def update_live_stock_price():
     tickers = list(tickers)
     batch_size = 100
 
-    #Looping through tickers and calling tiingo api to get its live price
+    # ChatGPT - Looping through tickers and calling tiingo api to get its live price
     for i in range(0, len(tickers), batch_size):
         batch = tickers[i:i+batch_size]
         tickers_str = ",".join(batch)
@@ -104,7 +104,7 @@ def update_live_stock_price():
             data = response.json()
             price_map = {stock["ticker"]: stock["tngoLast"] for stock in data if "tngoLast" in stock}
 
-            # Update live_price in MongoDB
+            # ChatGPT - Update live_price in MongoDB
             for user in users_collection.find({}, {"purchases": 1}):
                 updated_purchases = []
                 for purchase in user.get("purchases", []):
@@ -195,6 +195,7 @@ def next_day():
     while next_date.weekday() >= 5 or not market_is_open(next_date):  
         next_date += timedelta(days=1)
 
+    # ChatGPT - formatting
     next_date_str = next_date.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     #Updating date in db to track where user is
@@ -225,10 +226,12 @@ def next_day():
         'adjustment': 'raw'
     }
 
+    # ChatGPT - calls the api with the appropriate headers and params
     response = requests.get("https://data.alpaca.markets/v2/stocks/bars", headers=headers, params=params)
     if response.status_code != 200:
         return render_template("mode_select.html")
 
+    # ChatGPT - maps symbols to the closing price
     try:
         data = response.json()
         price_map = {
@@ -272,6 +275,7 @@ def next_day():
 
     return render_template('portfolio_historical.html', purchases=purchases, cash=cash, total_invested=total_invested, total_value=total_value, percent_change=percent_change, day=day)
 
+# ChatGPT - calling api to see if market was open on this day (for holidays)
 def market_is_open(date_obj):
     date_str = date_obj.strftime("%Y-%m-%d")
     response = requests.get(

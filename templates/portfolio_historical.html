@@ -7,6 +7,7 @@
     <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_live.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_historical.css">
+    <!-- For the Historical Mode header -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -22,7 +23,7 @@
     </nav>
 
     <h2 class="historical-mode-title">Historical Mode</h2>
-
+    <!-- ChatGPT helped me with this Next Day button -->
     <div class="day-container">
         <a href="{{ url_for('next_day') }}" class="next-day-button">
             Next Day ➤
@@ -112,6 +113,7 @@
     </div>
 
 </body>
+<!-- ChatGPT helped with this inline JavaScript -->
 <script>
     function sellStock(ticker, quantity, date) {
     let quantityToSell = prompt(`Enter the number of shares of ${ticker} to sell:`, quantity);

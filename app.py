@@ -193,14 +193,14 @@ def leaderboard():
     return render_template("leaderboard.html", leaderboard=leaderboard_data)
 
 
-
+# ChatGPT - Every 10 minutes calls a function to update live price
 def run_price_updater():
     while True:
         update_live_stock_price()
         # Sleep for 10 minutes (600 seconds), updates price every 10 mins
         time.sleep(600)
 
-# Start the background thread
+# ChatGPT - Start the background thread
 threading.Thread(target=run_price_updater, daemon=True).start()
 
 if __name__ == "__main__":
