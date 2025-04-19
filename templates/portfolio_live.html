@@ -6,8 +6,6 @@
     <title>Stock Price Viewer</title>
     <link rel="stylesheet" type="text/css" href="../static/css_reset.css">
     <link rel="stylesheet" type="text/css" href="../static/portfolio_live.css">
-    <!-- For the Live Market Mode header -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -29,7 +27,6 @@
         <div class="portfolio-overview-div-box-1">
             <div class="top-div-in-portfolio-overview">
                 <strong>Total Invested</strong>
-                <div class="underline1"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ total_invested }}</span>
@@ -39,7 +36,6 @@
         <div class="portfolio-overview-div-box-2">
             <div class="top-div-in-portfolio-overview">
                 <strong>Percent Change</strong>
-                <div class="underline2"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span class="{% if percent_change >= 0 %}text-green{% else %}text-red{% endif %}">
@@ -50,13 +46,15 @@
         </div>
 
         <div class="portfolio-overview-div-box-3">
-            <strong>Portfolio Overview</strong>
+            <strong>
+                <span class="line-1">Portfolio</span>
+                <span class="line-2">Overview</span>
+            </strong>
         </div>
 
         <div class="portfolio-overview-div-box-4">
             <div class="top-div-in-portfolio-overview">
                 <strong>Current Value</strong>
-                <div class="underline3"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ total_value }}</span>
@@ -66,7 +64,6 @@
         <div class="portfolio-overview-div-box-5">
             <div class="top-div-in-portfolio-overview">
                 <strong>Cash</strong>
-                <div class="underline4"></div>
             </div>
             <div class="bottom-div-in-portfolio-overview">
                 <span>${{ cash }}</span>

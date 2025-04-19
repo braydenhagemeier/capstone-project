@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap');
 
 body {
     background-image: url("images1.jfif");
@@ -23,7 +23,7 @@ body {
     width: 100%;
     margin-bottom: 10px;
     font-size: xx-large;
-    font-family: 'Lobster', cursive;
+    font-family: 'Cinzel', serif;
     color: #717DAB;
     white-space: nowrap;
 }
@@ -80,7 +80,7 @@ body {
     margin: 0 auto;
     margin-top: 60px;
     height: 120px;
-    width: 65%;
+    width: 70%;
     display: flex;
     justify-content: space-between;
 }
@@ -89,7 +89,7 @@ body {
     margin: 0 auto;
     margin-top: 15px;
     height: 500px;
-    width: 80%;
+    /* width: 80%; */
 }
 
 .portfolio-overview-div > div {
@@ -107,6 +107,12 @@ body {
     background-color: #DFF2F0 !important;
 }
 
+.portfolio-overview-div-box-3 strong {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;                 
+}
+
 .top-div-in-portfolio-overview {
     margin-top: auto;
     width: 100%;
@@ -117,29 +123,7 @@ body {
     justify-content: center;
     font-size: x-large;
     position: relative;
-}
-
-.underline1, .underline2, .underline3, .underline4 {
-    height: 2px;
-    background-color: black;
-    position: absolute;
-    bottom: 0;
-}
-
-.underline1 {
-    width: 63%;
-}
-
-.underline2 {
-    width: 70%;
-}
-
-.underline3 {
-    width: 50%;
-}
-
-.underline4 {
-    width: 27%;
+    text-decoration: underline;
 }
 
 .portfolio-list-div {
@@ -165,7 +149,7 @@ body {
     max-height: 400px; 
     height: 400px;
     overflow-y: auto; 
-    width: 80%;
+    width: 72%;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     display: flex;
@@ -185,8 +169,8 @@ body {
 }
 
 .portfolio-table th {
-    background-color: #007bff;
-    color: white;
+    background-color: #CADDED;
+    color: #717DAB;
     font-weight: bold;
 }
 
@@ -239,11 +223,11 @@ body {
 
 .live-mode-title {
     font-family: 'Cinzel', serif;
+    font-style: italic;
     font-size: 1.8rem;
     font-weight: 600;
     text-align: center;
     color: #717DAB;
     margin-top: 20px;
     margin-bottom: -20px;
-    text-decoration: underline;
 }
